@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Seunghyun Bae (prototype)</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* Detail page: one page per paper or project (work.html?id=...). Content comes from assets/work-data.js. */
+    .page { max-width: 860px; margin: 0 auto; padding: 36px 24px 0; }
+    .back { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 28px; }
+    .back:hover { color: var(--text); }
+    .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .page h1 { font-size: 30px; line-height: 1.25; letter-spacing: -.01em; margin: 8px 0 10px; }
+    .byline { font-size: 14px; color: #555; margin: 0 0 14px; }
+    .byline strong { color: #1f1f1f; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .chips span { font-size: 11.5px; border-radius: 999px; padding: 3px 11px; font-weight: 600; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .actions a { border: 1px solid #1f1f1f; border-radius: 999px; padding: 7px 18px; font-size: 13.5px; font-weight: 600; color: #1f1f1f; text-decoration: none; }
+    .actions a:first-child { background: #1f1f1f; color: #fff; }
+    .actions a:hover { background: #1f1f1f; color: #fff; }
+    figure { margin: 28px 0; }
+    figure img { display: block; width: 100%; max-height: 560px; object-fit: contain; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; text-align: center; }
+    .body { font-size: 16px; line-height: 1.7; }
+    .body p { margin: 0 0 14px; }
+    .wwr-blocks { display: grid; gap: 22px; margin: 6px 0; }
+    .wwr-blocks section { display: grid; grid-template-columns: 110px 1fr; gap: 16px; margin: 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--line); }
+    .wwr-blocks h2 { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 0; }
+    .wwr-blocks p { margin: 0 0 12px; }
+    .wwr-blocks p:last-child { margin-bottom: 0; }
+    .wwr-blocks ul { margin: 0 0 12px; padding-left: 20px; }
+    .wwr-blocks li { margin-bottom: 6px; }
+    .wwr-blocks figure { margin: 16px 0 20px; }
+    .wwr-blocks blockquote { margin: 0 0 10px; padding: 8px 14px; border-left: 3px solid #ffd84a; background: #fffbe8; font-size: 15px; }
+    .wwr-blocks cite { display: block; font-size: 12px; font-style: normal; color: var(--muted); }
+    .wwr-blocks table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; margin: 4px 0 6px; }
+    .wwr-blocks th, .wwr-blocks td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+    .wwr-blocks thead th { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .wwr-blocks tbody th { white-space: nowrap; }
+    .wwr-blocks .fine { font-size: 12.5px; color: var(--muted); }
+    .lead { font-size: 19px; line-height: 1.55; color: #1f1f1f; margin: 0 0 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 30px; }
+    .stats div { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .stats strong { display: block; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+    .stats span { display: block; font-size: 12.5px; line-height: 1.4; color: #555; margin-top: 6px; }
+    /* Live demo: wider than the text column; loads only after a click */
+    .demo { width: min(1160px, calc(100vw - 48px)); padding: 0; border: 0; margin: 36px 0 36px 50%; transform: translateX(-50%); }
+    .demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .demo-head h2 { font-size: 18px; margin: 0; color: var(--text); }
+    .demo-head a { font-size: 13px; color: var(--muted); }
+    .demo-stage { position: relative; height: min(720px, 80vh); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #14132a; }
+    .demo-stage img { width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: .45; display: block; }
+    .demo-stage iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+    .demo-start { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; font: inherit; font-size: 16px; font-weight: 700; color: #14132a; background: #ffd84a; border: 0; border-radius: 999px; padding: 14px 28px; cursor: pointer; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); }
+    .demo-start:hover { background: #ffe37a; }
+    .demo-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .pager a { text-decoration: none; color: inherit; display: grid; gap: 2px; }
+    .pager a.next { text-align: right; }
+    .pager small { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .pager span { font-size: 14px; font-weight: 600; }
+    .pager a:hover span { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .page h1 { font-size: 23px; }
+      .wwr-blocks section { grid-template-columns: 1fr; gap: 4px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="v2.html">Seunghyun Bae</a>
+    <ul>
+      <li><a href="v2.html">Home</a></li>
+      <li><a href="cv.html">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page" id="page"></main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Seunghyun Bae</span>
+    <span>Prototype v2</span>
+  </div>
+</footer>
+
+<script src="assets/work-data.js"></script>
+<script>
+const SECTION = { cur: ['current', 'Current Research'], ai: ['work', 'Projects'], ux: ['work', 'Projects'] };
+const page = document.getElementById('page');
+const id = new URLSearchParams(location.search).get('id');
+const w = WORK.find(x => x.id === id);
+
+if (!w) {
+  page.innerHTML = '<a class="back" href="v2.html">← Home</a><h1>Page not found</h1><p>This item does not exist.</p>';
+} else {
+  const [anchor, sectionName] = w.pub ? ['pubs', 'Publications'] : SECTION[w.group];
+  const figs = w.figs.map(f => Array.isArray(f) ? f : [f, '']);
+  const figure = ([f, cap]) => `<figure><a href="${img(f)}" target="_blank" rel="noopener"><img src="${img(f)}" alt="${cap}"></a>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+  const byline = w.authors.replace('Bae, S.', '<strong>Bae, S.</strong>');
+  const i = ORDER.indexOf(w.id), prev = WORK.find(x => x.id === ORDER[i - 1]), next = WORK.find(x => x.id === ORDER[i + 1]);
+  document.title = `${w.short} — Seunghyun Bae`;
+  page.innerHTML = `
+    <a class="back" href="v2.html#${anchor}">← ${sectionName}</a>
+    <div class="tag">${w.kind}</div>
+    <h1>${w.title}</h1>
+    <p class="byline">${byline}</p>
+    <div class="chips">${[...w.dom].map(k => `<span style="background:${DOMAINS[k].color}">${DOMAINS[k].name}</span>`).join('')}</div>
+    ${w.links.length ? `<div class="actions">${w.links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>` : ''}
+    ${w.lead ? `<p class="lead">${w.lead}</p>` : ''}
+    ${figs.length ? figure(figs[0]) : ''}
+    <div class="body">${w.body}</div>
+    ${w.embed ? `<section class="demo" id="demo">
+      <div class="demo-head"><h2>${w.embed.title}</h2><a href="${w.embed.url}" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+      <div class="demo-stage"><img src="${img(w.embed.poster)}" alt=""><button class="demo-start">▶ Launch demo</button></div>
+      <p class="demo-note">${w.embed.note}</p>
+    </section>` : ''}
+    ${figs.slice(1).map(figure).join('')}
+    <nav class="pager" aria-label="More work">
+      ${prev ? `<a class="prev" href="${workUrl(prev.id)}"><small>← Previous</small><span>${prev.short}</span></a>` : '<span></span>'}
+      ${next ? `<a class="next" href="${workUrl(next.id)}"><small>Next →</small><span>${next.short}</span></a>` : '<span></span>'}
+    </nav>`;
+  const startBtn = page.querySelector('.demo-start');
+  if (startBtn) startBtn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = w.embed.url; f.title = w.embed.title; f.setAttribute('allow', 'autoplay; fullscreen'); f.allowFullscreen = true;
+    startBtn.parentElement.replaceChildren(f);
+  });
+}
+</script>
+</body>
+</html>

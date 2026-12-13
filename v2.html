@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seunghyun Bae (v2 prototype)</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ===== v2 prototype styles (kept in this file so the live site is not affected) ===== */
+    body { color: #1f1f1f; }
+    .content section { border-bottom: 0; padding: 34px 0; }
+    .content h2 { margin-bottom: 6px; }
+    .kicker { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+
+    .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .want { font-size: 21px; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; max-width: 720px; margin: 0 0 14px; }
+    .want mark { background: linear-gradient(transparent 62%, #fff200 62%); color: inherit; }
+    .hero .now { font-size: 14px; color: #444; max-width: 720px; }
+
+    /* Venn */
+    .venn-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+    .venn svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .venn circle { mix-blend-mode: multiply; transition: opacity .2s; }
+    .venn .dom-label { font-size: 15px; font-weight: 700; }
+    .venn .dom-sub { font-size: 10.5px; fill: #555; }
+    .venn .pill rect { fill: #fff; stroke: #1f1f1f; stroke-width: 1; }
+    .venn .pill text { font-size: 10.5px; font-weight: 600; fill: #1f1f1f; }
+    .venn .pill.link { cursor: pointer; }
+    .venn .pill.link:hover rect, .venn .pill.link:focus rect { fill: #1f1f1f; }
+    .venn .pill.link:hover text, .venn .pill.link:focus text { fill: #fff; }
+    .venn .pill.plain rect { stroke-dasharray: 3 2; stroke: #777; }
+    .venn .pill.plain text { fill: #555; font-weight: 500; }
+    .venn .pill.dim { opacity: .15; }
+    .weapons { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .weapons li { border-left: 4px solid; padding: 6px 0 6px 12px; font-size: 13px; cursor: default; }
+    .weapons strong { display: block; font-size: 14px; }
+    .weapons span { color: #555; }
+    .venn-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+    /* Design view */
+    .design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .design-card { border: 1px solid #d5d9df; border-radius: 10px; padding: 16px; }
+    .design-card .num { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+    .design-card h3 { font-size: 15.5px; margin: 6px 0 8px; }
+    .design-card p { font-size: 13px; margin: 0; color: #444; }
+    .loop { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: 13px; font-weight: 600; }
+    .loop span { border: 1px solid #1f1f1f; border-radius: 999px; padding: 5px 14px; background: #fff; }
+    .loop i { font-style: normal; color: var(--muted); }
+
+    /* Work grid */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filters button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 999px; border: 1px solid #c5cbd1; background: #fff; cursor: pointer; }
+    .filters button[aria-pressed="true"] { background: #1f1f1f; color: #fff; border-color: #1f1f1f; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .work { display: block; text-decoration: none; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .work .thumb { aspect-ratio: 4 / 3; background: #f4f5f7; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .work .thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform .25s; }
+    .work .thumb.cover img { object-fit: cover; }
+    .work .thumb .no-img { padding: 16px; font-size: 13px; font-weight: 600; color: #555; text-align: center; }
+    .work:hover .thumb img, .work:focus-visible .thumb img { transform: scale(1.04); }
+    .work .tag { display: block; margin-top: 9px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .work .name { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
+    .group-title { font-size: 15px; font-weight: 700; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .group-title:first-child { margin-top: 8px; }
+    .work[hidden] { display: none; }
+    /* Current research: intro text, then one project per row */
+    .cur-intro { font-size: 15.5px; line-height: 1.65; color: #333; margin: 0 0 22px; }
+    .cur-list { display: grid; }
+    .cur-row { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center; padding: 18px 0; border-top: 1px dotted #c5cbd1; text-decoration: none; color: inherit; }
+    .cur-thumb { aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .cur-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .cur-thumb.cover img { object-fit: cover; }
+    .cur-text { display: grid; gap: 5px; }
+    .cur-text .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .cur-title { font-size: 16px; font-weight: 600; line-height: 1.35; }
+    .cur-sum { font-size: 13.5px; line-height: 1.55; color: #555; }
+    .cur-more { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .cur-row:hover .cur-title, .cur-row:focus-visible .cur-title { text-decoration: underline; }
+
+    /* Publications list */
+    .pub-list { display: grid; }
+    .pub-row { text-decoration: none; display: flex; gap: 20px; align-items: center; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dotted #c5cbd1; padding: 14px 0; cursor: pointer; }
+    .pub-row:last-child { border-bottom: 0; }
+    .pub-thumb { flex: 0 0 150px; height: 96px; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .pub-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    /* Thumbnail that shows its frames one after another (3 frames, 3 s each) */
+    .pub-thumb.frames { position: relative; }
+    .pub-thumb.frames img { position: absolute; inset: 0; margin: auto; padding: 4px; opacity: 0; animation: frame3 9s infinite; }
+    .pub-thumb.frames img:nth-child(2) { animation-delay: 3s; }
+    .pub-thumb.frames img:nth-child(3) { animation-delay: 6s; }
+    @keyframes frame3 { 0% { opacity: 0; } 4%, 33% { opacity: 1; } 37%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pub-thumb.frames img { animation: none; } .pub-thumb.frames img:first-child { opacity: 1; } }
+    .pub-text { display: grid; gap: 3px; }
+    .pub-text .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .pub-title { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+    .pub-row:hover .pub-title, .pub-row:focus-visible .pub-title { text-decoration: underline; }
+    .pub-authors { font-size: 12.5px; color: #777; }
+    .pub-authors strong { color: #1f1f1f; }
+    #pubs .note { margin-top: 6px; }
+
+    /* Journey banner */
+    #journey-frame { display: block; width: 100%; height: 470px; border: 0; border-radius: 12px; background: #14132a; }
+
+
+    .proto-note { background: #fff8d6; border-bottom: 1px solid #ecd98a; font-size: 12.5px; padding: 6px 24px; text-align: center; }
+
+    @media (max-width: 800px) {
+      .venn-wrap { grid-template-columns: 1fr; }
+      .design-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .cur-row { grid-template-columns: 1fr; gap: 12px; }
+      .pub-thumb { flex-basis: 96px; height: 72px; }
+      .want { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="proto-note">Prototype v2 — local only. The live home page is still <a href="index.html">index.html</a>.</div>
+
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="#top">Seunghyun Bae</a>
+    <ul>
+      <li><a href="cv.html">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="layout wrap" id="top">
+
+  <aside class="sidebar">
+    <img class="portrait" src="assets/img/profile.png" width="348" height="499" alt="Portrait of Seunghyun Bae">
+    <p class="side-links">
+      <a href="https://scholar.google.com/citations?user=9f6r3qcAAAAJ" target="_blank" rel="noopener">Scholar</a>
+      <a href="https://linkedin.com/in/sh-bae" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:bae.332@osu.edu">Email</a>
+    </p>
+    <h2 class="side-title">Education</h2>
+    <table class="side-table">
+      <tr><th>2026 - Now</th><td>Ph.D. Student (Management)<span class="school">Ohio State Univ.</span></td></tr>
+      <tr><th>2024 - 2026</th><td>M.S. (Data Science)<span class="school">Seoul Nat'l Univ.</span></td></tr>
+      <tr><th>2017 - 2024</th><td>B.B.A. (Business Management)<span class="school">Yonsei Univ.</span></td></tr>
+      <tr><th>2019 - 2020</th><td>Exchange (Statistics)<span class="school">UCLA</span></td></tr>
+    </table>
+  </aside>
+
+  <main class="content">
+
+    <!-- ===== 1. What I want to do ===== -->
+    <section class="hero">
+      <h1>Hi, I'm Seunghyun.</h1>
+      <p class="want">
+        I want to <mark>design and build tools that people find useful</mark>, and to
+        <mark>measure whether they work</mark> as intended.
+      </p>
+      <p class="now">
+        Ph.D. student in Management (Organizational Behavior) at the Fisher College of Business, The Ohio State
+        University. Currently working with Hun Lee on generative AI for evidence-based managerial decision-making.
+      </p>
+    </section>
+
+    <!-- ===== 2. What I have built up ===== -->
+    <section id="weapons">
+      <h2>What I bring</h2>
+      <p class="kicker">Three areas I have built up, and where my work sits between them. Click a project to open its page.</p>
+      <div class="venn-wrap">
+        <div class="venn"><svg id="venn" viewBox="0 0 600 540" role="img" aria-label="Venn diagram of Computing, Behavioral Sciences, and Design and Development with projects placed in the overlaps"></svg></div>
+        <div>
+          <ul class="weapons" id="weapons-list"></ul>
+          <p class="venn-note">Dashed items are experience, not projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. How I think about design ===== -->
+    <section id="design">
+      <h2>How I think about tool design</h2>
+      <p class="kicker">Design, to me, is shaping the elements that lead a person to think, feel, or act in an intended way.</p>
+      <div class="design-grid">
+        <div class="design-card">
+          <span class="num">01</span>
+          <h3>Design is problem solving</h3>
+          <p>There is a goal, information to abstract, and constraints. I try many solutions until one fits. Design has more of a right answer than people expect.</p>
+        </div>
+        <div class="design-card">
+          <span class="num">02</span>
+          <h3>The purpose decides the tool</h3>
+          <p>A good tool removes effort that does not matter. Sometimes that means helping a person think more deeply, and sometimes it means doing the task for them.</p>
+        </div>
+        <div class="design-card">
+          <span class="num">03</span>
+          <h3>Build, then measure</h3>
+          <p>I check whether a tool produced the experience I intended, by capturing and quantifying what people think, feel, and do, and how the AI behaves.</p>
+        </div>
+      </div>
+      <div class="loop" aria-label="My research loop">
+        <span>Design &amp; build</span><i>→</i><span>Measure &amp; evaluate</span><i>→</i><span>Find general principles</span><i>↺</i>
+      </div>
+    </section>
+
+    <!-- ===== 4. Publications ===== -->
+    <section id="pubs">
+      <h2>Publications</h2>
+      <p class="kicker">Click a paper to open its page.</p>
+      <div class="pub-list" id="pub-list"></div>
+      <p class="note">* Equal contribution.</p>
+    </section>
+
+    <!-- ===== 5. Current research ===== -->
+    <section id="current">
+      <h2>Current Research: Evidence-Based Management</h2>
+      <p class="cur-intro">Management research that could improve decisions at work rarely reaches people in the workplace. I build generative AI tools that help them use academic evidence in their decisions, and I test these tools in experiments.</p>
+      <div class="cur-list" id="current-list"></div>
+    </section>
+
+    <!-- ===== 6. Projects (image first, tabs) ===== -->
+    <section id="work">
+      <h2>Projects</h2>
+      <p class="kicker">Click a project to open its page.</p>
+      <div class="filters" id="tabs" role="tablist"></div>
+      <div class="work-grid" id="work-grid"></div>
+    </section>
+
+    <!-- ===== 7. Journey (embedded pixel game) ===== -->
+    <section id="journey">
+      <h2>How did I get here?</h2>
+      <p class="kicker">Apps I built to start a company, a startup job, AI research, and social science. Walk through it, or press AUTO and watch.</p>
+      <iframe id="journey-frame" src="journey.html?embed" title="Pixel game: Seunghyun's journey" loading="lazy" scrolling="no"></iframe>
+    </section>
+
+  </main>
+</div>
+
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Seunghyun Bae</span>
+    <span>Prototype v2</span>
+  </div>
+</footer>
+
+<script src="assets/work-data.js"></script>
+<script>
+/* Experience that is not a project (dashed pills in the diagram). */
+const EXPERIENCE = [
+  { short: 'Ph.D. training in OB', dom: 'B', pos: [486, 150] },
+  { short: 'Psychology lab intern', dom: 'B', pos: [492, 196] },
+  { short: 'Product manager: user behavior', dom: 'BD', pos: [420, 300] },
+];
+
+/* ---------- Venn diagram ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const el = (n, a = {}, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+const svg = document.getElementById('venn');
+const CIRCLES = { C: [215, 195], B: [385, 195], D: [300, 345] };
+for (const k in CIRCLES) svg.append(el('circle', { cx: CIRCLES[k][0], cy: CIRCLES[k][1], r: 162, fill: DOMAINS[k].color, 'fill-opacity': .55, stroke: DOMAINS[k].line, 'stroke-width': 1.2, 'data-dom': k }));
+const LABELS = { C: [40, 28, 'start'], B: [560, 28, 'end'], D: [300, 530, 'middle'] };
+for (const k in LABELS) {
+  const [x, y, anchor] = LABELS[k];
+  svg.append(el('text', { x, y, 'text-anchor': anchor, class: 'dom-label', fill: DOMAINS[k].line }, DOMAINS[k].name));
+}
+const pills = [];
+function pill(item, clickable) {
+  const g = el('g', { class: 'pill ' + (clickable ? 'link' : 'plain'), 'data-dom': item.dom });
+  const text = el('text', { x: item.pos[0], y: item.pos[1], 'text-anchor': 'middle', 'dominant-baseline': 'central' }, item.short);
+  g.append(text); svg.append(g);
+  const w = text.getComputedTextLength() + 16;
+  g.prepend(el('rect', { x: item.pos[0] - w / 2, y: item.pos[1] - 10, width: w, height: 20, rx: 10 }));
+  if (clickable) {
+    g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+    g.addEventListener('click', () => location.href = workUrl(item.id));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.href = workUrl(item.id); } });
+  }
+  pills.push(g);
+}
+function drawPills() { pills.splice(0).forEach(p => p.remove()); WORK.forEach(w => pill(w, true)); EXPERIENCE.forEach(x => pill(x, false)); }
+drawPills();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawPills);  // re-measure once the web font is in
+
+const list = document.getElementById('weapons-list');
+function highlight(k) {
+  pills.forEach(p => p.classList.toggle('dim', !!k && !p.dataset.dom.includes(k)));
+  svg.querySelectorAll('circle').forEach(c => c.style.opacity = !k || c.dataset.dom === k ? 1 : .25);
+}
+for (const k in DOMAINS) {
+  const li = document.createElement('li');
+  li.style.borderColor = DOMAINS[k].line;
+  li.innerHTML = `<strong>${DOMAINS[k].name}</strong><span>${DOMAINS[k].sub}</span>`;
+  li.addEventListener('mouseenter', () => highlight(k)); li.addEventListener('mouseleave', () => highlight(null));
+  list.append(li);
+}
+
+/* ---------- Work grid ---------- */
+const pubList = document.getElementById('pub-list');
+['chi', 'legal', 'aid'].map(id => WORK.find(w => w.id === id)).forEach(w => {
+  const b = document.createElement('a');
+  b.className = 'pub-row'; b.href = workUrl(w.id);
+  const me = w.authors.replace('Bae, S.', '<strong>Bae, S.</strong>').replace(/ \(\* equal contribution\)/, '').replace(/ · .*/, '');
+  b.innerHTML = `<span class="pub-thumb${w.frames ? ' frames' : ''}">${(w.frames || [w.thumb]).map(f => `<img src="${img(f)}" loading="lazy" alt="">`).join('')}</span>
+    <span class="pub-text"><span class="tag">${w.kind}</span><span class="pub-title">${w.title}</span><span class="pub-authors">${me}</span></span>`;
+  pubList.append(b);
+});
+
+function card(w) {
+  const b = document.createElement('a');
+  b.className = 'work'; b.href = workUrl(w.id); b.dataset.group = w.group;
+  b.innerHTML = `<span class="thumb${w.cover ? ' cover' : ''}">${w.thumb ? `<img src="${img(w.thumb)}" loading="lazy" alt="">` : `<span class="no-img">${w.short}</span>`}</span>
+    <span class="tag">${w.kind}</span><span class="name">${w.title.length > 70 ? w.short : w.title}</span>`;
+  return b;
+}
+const curList = document.getElementById('current-list');
+WORK.filter(w => w.group === 'cur').forEach(w => {
+  const a = document.createElement('a');
+  a.className = 'cur-row'; a.href = workUrl(w.id);
+  a.innerHTML = `<span class="cur-thumb${w.cover ? ' cover' : ''}"><img src="${img(w.thumb)}" loading="lazy" alt=""></span>
+    <span class="cur-text"><span class="tag">${w.kind}</span><span class="cur-title">${w.title}</span><span class="cur-sum">${w.summary || ''}</span><span class="cur-more">Read more →</span></span>`;
+  curList.append(a);
+});
+
+const TABS = [['all', 'All'], ['ai', 'ML/AI Projects'], ['ux', 'UI/UX & Development']];
+const tabsEl = document.getElementById('tabs'), workGrid = document.getElementById('work-grid');
+WORK.filter(w => w.group === 'ai' || w.group === 'ux').forEach(w => workGrid.append(card(w)));
+TABS.forEach(([key, name], i) => {
+  const t = document.createElement('button');
+  t.textContent = name; t.setAttribute('role', 'tab'); t.setAttribute('aria-pressed', i === 0);
+  t.addEventListener('click', () => {
+    tabsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === t));
+    workGrid.querySelectorAll('.work').forEach(c => c.hidden = key !== 'all' && c.dataset.group !== key);
+  });
+  tabsEl.append(t);
+});
+
+/* ---------- Journey embed: fit the frame to the game ---------- */
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || typeof e.data.journeyHeight !== 'number') return;
+  document.getElementById('journey-frame').style.height = Math.ceil(e.data.journeyHeight) + 'px';
+});
+</script>
+</body>
+</html>

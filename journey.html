@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journey — Seunghyun Bae (prototype)</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<style>
+  :root { --bg: #14132a; --panel: #1f1d3d; --ink: #f4f1e0; --gold: #ffd84a; --mute: #a9a6cf; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 960px; margin: 0 auto; padding: 14px 16px 8px; font-size: 13px; }
+  .top a { color: var(--mute); text-decoration: none; }
+  .top a:hover { color: var(--ink); }
+  .stage { position: relative; max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; border: 3px solid #3a3768; border-radius: 6px; background: #8fd3ff; }
+  .hud { position: absolute; top: 10px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: flex-start; font-size: 12px; pointer-events: none; text-shadow: 1px 1px 0 #000; }
+  .badges { display: flex; gap: 6px; }
+  .badge { padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: rgba(20,19,42,.55); opacity: .45; }
+  .badge.on { opacity: 1; color: #14132a; font-weight: 700; border-color: transparent; }
+  .panel { max-width: 960px; margin: 10px auto 0; padding: 0 16px; }
+  .box { background: var(--panel); border: 3px solid #3a3768; border-radius: 6px; padding: 14px 16px; min-height: 132px; }
+  .box .when { color: var(--gold); font-size: 12px; letter-spacing: .08em; }
+  .box h2 { margin: 4px 0 8px; font-size: 17px; }
+  .box p { margin: 0; font-size: 14px; line-height: 1.6; color: #dedbf5; }
+  .box .gain { margin-top: 10px; font-size: 12.5px; color: var(--gold); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 960px; margin: 10px auto 24px; padding: 0 16px; }
+  button { font: inherit; font-size: 13px; color: var(--ink); background: #2b2954; border: 2px solid #4a4785; border-radius: 6px; padding: 8px 14px; cursor: pointer; touch-action: manipulation; }
+  button:hover { background: #38356b; }
+  button[aria-pressed="true"] { background: var(--gold); color: #14132a; border-color: var(--gold); font-weight: 700; }
+  .hint { color: var(--mute); font-size: 12px; margin-left: auto; }
+  .ending { position: absolute; inset: 0 16px; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; background: rgba(20,19,42,.93); border-radius: 6px; padding: 20px; }
+  .ending.show { display: flex; }
+  .ending h2 { margin: 0; font-size: 20px; color: var(--gold); }
+  .ending p { margin: 0; max-width: 560px; font-size: 14px; line-height: 1.6; }
+  .ending svg { width: 190px; height: auto; }
+  .ending .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .ending a { color: #14132a; background: var(--gold); text-decoration: none; font-weight: 700; padding: 8px 14px; border-radius: 6px; font-size: 13px; }
+  /* Embedded in the home page (journey.html?embed): wide and short */
+  .embed, .embed body { min-height: 0; }
+  .embed .top { display: none; }
+  .embed .stage, .embed .panel, .embed .controls { max-width: none; padding-left: 0; padding-right: 0; }
+  .embed .panel { margin-top: 8px; }
+  .embed .box { min-height: 104px; }
+  .embed .controls { margin: 8px 0 0; padding: 0 10px 10px; }
+  .embed .hud { left: 12px; right: 12px; }
+  .embed .ending { inset: 0; }
+  .embed .ending svg { width: 120px; }
+  @media (max-width: 640px) { .hint { display: none; } .box h2 { font-size: 15px; } .box p { font-size: 13px; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <strong>SEUNGHYUN'S JOURNEY</strong>
+  <a href="v2.html">← Back to home</a>
+</div>
+
+<div class="stage">
+  <canvas id="c" width="320" height="150" aria-label="Pixel game: a character walks through seven stops of Seunghyun's background"></canvas>
+  <div class="hud">
+    <span id="progress">Stops 0/7</span>
+    <span class="badges">
+      <span class="badge" id="b-D" data-color="#b8f0b0">Design &amp; Dev</span>
+      <span class="badge" id="b-C" data-color="#8fd3ff">Computing</span>
+      <span class="badge" id="b-B" data-color="#ffc38f">Behavioral Sci</span>
+    </span>
+  </div>
+  <div class="ending" id="ending" role="dialog" aria-label="Ending">
+    <h2>★ ENDING ★</h2>
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+      <circle cx="72" cy="62" r="52" fill="#8fd3ff" fill-opacity=".75"/><circle cx="128" cy="62" r="52" fill="#ffc38f" fill-opacity=".75"/><circle cx="100" cy="108" r="52" fill="#b8f0b0" fill-opacity=".75"/>
+      <text x="100" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#14132a">TOOLS</text>
+    </svg>
+    <p>Building apps taught me to design and ship. AI research gave me the technology. Social science taught me to understand and measure people.</p>
+    <p><strong>Now I put the three together: I design and build tools that people find useful, and I measure whether they work.</strong></p>
+    <div class="row">
+      <button id="replay">↺ Play again</button>
+      <a href="v2.html#pubs" target="_top">See my work →</a>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="box" id="box" aria-live="polite">
+    <div class="when">START</div>
+    <h2>Walk to the right →</h2>
+    <p>Each building is one stop in my background. Use the arrow keys or the buttons, or turn on AUTO and watch.</p>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="left" aria-label="Walk left">◀</button>
+  <button id="right" aria-label="Walk right">▶</button>
+  <button id="auto" aria-pressed="false">AUTO</button>
+  <button id="skip">Skip to ending</button>
+  <span class="hint">← → or A / D to walk · Space: continue</span>
+</div>
+
+<script>
+/* ---------- Content: every fact here comes from the CV ---------- */
+const STOPS = [
+  { year: '2017', name: 'Yonsei University', color: '#3a64c8', sign: 'BIZ',
+    text: 'I started in business administration. I wanted to understand how organizations and products work.' },
+  { year: '2019 – 2020', name: 'UCLA · Exchange, Dept. of Statistics', color: '#2f8fbf', sign: 'STAT',
+    text: 'An exchange year in statistics. My first step toward data.' },
+  { year: '2021 – 2022', name: 'Building apps to start a company', color: '#3fa84a', sign: 'APPS', gain: 'D',
+    text: 'I designed, built, and launched apps by myself: Gifticano (Top 100 on the Korean App Store), Finale (ran for 2+ years), and Ellie. Plant Game won the FlutterFlow Game Hackathon 2022.' },
+  { year: '2022 – 2023', name: 'SpaceY Inc. · Product Manager', color: '#8a5ad6', sign: 'PM',
+    text: 'I analyzed user behavior and customer journeys, and built an AI tool that turns client meetings into structured job descriptions.' },
+  { year: '2023', name: 'SNU Connectome Lab · Psychology', color: '#d9772e', sign: 'PSY',
+    text: 'A research internship in a psychology lab. I got curious about how to study people rigorously.' },
+  { year: '2024 – 2026', name: 'Seoul National University · M.S. in Data Science', color: '#2aa9a0', sign: 'AI', gain: 'C',
+    text: 'AI research at the Learning and Adaptation Algorithms Lab: an LLM decoding method (Findings of ACL 2025), a legal QA benchmark (ACL 2026), and a study of LLM-assisted reading and critical thinking (CHI EA 2026).' },
+  { year: '2026 – Now', name: 'Ohio State · Ph.D. in Management (OB)', color: '#bb2f3d', sign: 'OSU', gain: 'B',
+    text: 'I study organizational behavior and build generative AI tools for evidence-based managerial decisions, tested with human-subject experiments.' },
+];
+const GAIN = { D: 'Design & Development', C: 'Computing', B: 'Behavioral Sciences' };
+
+/* ---------- Engine ---------- */
+const EMBED = document.documentElement.classList.contains('embed');
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+if (EMBED && innerWidth > 700) cv.width = 560;                                  // wider view when embedded
+const W = cv.width, H = cv.height, GROUND = 122, GAP = 190, FIRST = 150;
+STOPS.forEach((s, i) => s.x = FIRST + i * GAP);
+const END_X = STOPS[STOPS.length - 1].x + 120, WORLD = END_X + 80;
+const box = document.getElementById('box'), ending = document.getElementById('ending');
+const S = { x: 30, dir: 1, moving: false, frame: 0, t: 0, cur: -1, visited: new Set(), auto: false, wait: 0, done: false, held: 0 };
+
+function px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
+
+function drawBackground(cam) {
+  px(0, 0, W, 60, '#8fd3ff'); px(0, 60, W, 30, '#a9e0ff'); px(0, 90, W, GROUND - 90, '#c9ecff');
+  for (let i = 0; i < 12; i++) {                      // clouds (slow parallax)
+    const x = ((i * 97 - cam * 0.25) % (W + 60) + W + 60) % (W + 60) - 30, y = 14 + (i * 23) % 40;
+    px(x, y, 22, 5, '#fff'); px(x + 4, y - 3, 12, 3, '#fff');
+  }
+  for (let i = 0; i < 16; i++) {                      // far hills
+    const x = ((i * 70 - cam * 0.5) % (W + 80) + W + 80) % (W + 80) - 40;
+    px(x, GROUND - 16, 44, 16, '#9ad08a'); px(x + 8, GROUND - 22, 28, 6, '#9ad08a');
+  }
+  px(0, GROUND, W, 4, '#4f9a3f'); px(0, GROUND + 4, W, H - GROUND - 4, '#7a5a3a');
+  for (let x = -((cam | 0) % 16); x < W; x += 16) px(x, GROUND + 8, 8, 2, '#684a2e');
+}
+
+function drawStop(s, i, cam) {
+  const x = s.x - cam - 26, top = GROUND - 52;
+  if (x < -70 || x > W + 10) return;
+  const seen = S.visited.has(i);
+  px(x, top, 52, 52, s.color); px(x, top, 52, 4, 'rgba(0,0,0,.25)');           // body, roof shade
+  px(x - 3, top - 5, 58, 6, '#2a2850');                                        // roof
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) px(x + 6 + c * 15, top + 22 + r * 12, 9, 7, seen ? '#fff3a6' : '#20305a'); // windows
+  px(x + 21, GROUND - 14, 10, 14, '#2a2850');                                   // door
+  px(x + 4, top + 6, 44, 12, '#14132a');                                        // sign
+  g.fillStyle = seen ? '#ffd84a' : '#f4f1e0'; g.font = 'bold 8px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(s.sign, Math.round(x + 26), top + 12.5);
+  if (!seen) { const b = Math.sin(S.t / 200 + i) * 2; px(x + 24, top - 20 + b, 4, 8, '#ffd84a'); px(x + 24, top - 10 + b, 4, 3, '#ffd84a'); } // "!"
+}
+
+function drawFlag(cam) {
+  const x = END_X - cam; if (x < -10 || x > W + 10) return;
+  px(x, GROUND - 44, 2, 44, '#f4f1e0'); px(x + 2, GROUND - 44, 16, 10, '#ffd84a'); px(x + 2, GROUND - 40, 16, 2, '#e0b020');
+}
+
+const SPRITE = [  // 8 x 12; h hair, s skin, e eye, c shirt, p pants
+  '.hhhhhh.', 'hhhhhhhh', 'hssssssh', 'hsessesh', '.ssssss.', '.cccccc.', 'cccccccc', 'cccccccc', 'sccccccs', '.pppppp.', '.pp..pp.', '.pp..pp.'];
+const PAL = { h: '#2a1a14', s: '#f2c9a0', e: '#14132a', c: '#5b5fd9', p: '#2b2b3a' };
+function drawPlayer(cam) {
+  const bx = Math.round(S.x - cam - 8), by = GROUND - 24, step = S.moving && S.frame % 2;
+  SPRITE.forEach((row, r) => [...row].forEach((ch, c) => {
+    if (ch === '.') return;
+    let xx = S.dir > 0 ? c : 7 - c, yy = r;
+    if (r >= 10 && step) { if (c < 4) yy -= 1; else xx += S.dir; }             // simple walk cycle
+    px(bx + xx * 2, by + yy * 2, 2, 2, PAL[ch]);
+  }));
+  px(bx + 2, GROUND, 12, 2, 'rgba(0,0,0,.25)');
+}
+
+function show(i) {
+  const s = STOPS[i], first = !S.visited.has(i);
+  S.visited.add(i); S.cur = i;
+  box.innerHTML = `<div class="when">${s.year}</div><h2>${s.name}</h2><p>${s.text}</p>` + (s.gain ? `<div class="gain">+ ${GAIN[s.gain]} unlocked</div>` : '');
+  if (s.gain) { const b = document.getElementById('b-' + s.gain); b.classList.add('on'); b.style.background = b.dataset.color; }
+  document.getElementById('progress').textContent = `Stops ${S.visited.size}/${STOPS.length}`;
+  if (first && S.auto) S.wait = 4200 + s.text.length * 28;                     // reading time in auto mode
+}
+
+function finish() { S.done = true; S.auto = false; setAuto(false); ending.classList.add('show'); }
+function reset() {
+  Object.assign(S, { x: 30, dir: 1, moving: false, cur: -1, wait: 0, done: false, held: 0 }); S.visited.clear();
+  ending.classList.remove('show');
+  document.querySelectorAll('.badge').forEach(b => { b.classList.remove('on'); b.style.background = ''; });
+  document.getElementById('progress').textContent = `Stops 0/${STOPS.length}`;
+  box.innerHTML = '<div class="when">START</div><h2>Walk to the right →</h2><p>Each building is one stop in my background. Use the arrow keys or the buttons, or turn on AUTO and watch.</p>';
+}
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(50, now - last); last = now; S.t += dt;
+  if (!S.done) {
+    let move = S.held;
+    if (S.auto) { if (S.wait > 0) { S.wait -= dt; move = 0; } else move = 1; }
+    S.moving = move !== 0;
+    if (move) { S.dir = move; S.x = Math.max(10, Math.min(WORLD - 10, S.x + move * dt * 0.075)); S.frame = Math.floor(S.t / 140); }
+    const near = STOPS.findIndex(s => Math.abs(s.x - S.x) < 14);
+    if (near >= 0 && near !== S.cur) show(near);
+    if (near < 0 && S.cur >= 0 && Math.abs(STOPS[S.cur].x - S.x) > 40) S.cur = -1;
+    if (S.x >= END_X) { if (S.visited.size < STOPS.length) STOPS.forEach((_, i) => { if (!S.visited.has(i)) show(i); }); finish(); }
+  }
+  const cam = Math.max(0, Math.min(WORLD - W, S.x - W * 0.4));
+  drawBackground(cam); STOPS.forEach((s, i) => drawStop(s, i, cam)); drawFlag(cam); drawPlayer(cam);
+  requestAnimationFrame(tick);
+}
+
+/* ---------- Controls ---------- */
+const autoBtn = document.getElementById('auto');
+function setAuto(on) { S.auto = on; autoBtn.setAttribute('aria-pressed', on); if (!on) S.wait = 0; }
+autoBtn.addEventListener('click', () => setAuto(!S.auto));
+function hold(btn, dir) {
+  const down = e => { e.preventDefault(); setAuto(false); S.held = dir; }, up = () => { if (S.held === dir) S.held = 0; };
+  btn.addEventListener('pointerdown', down); btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', up); btn.addEventListener('pointercancel', up);
+}
+hold(document.getElementById('left'), -1); hold(document.getElementById('right'), 1);
+document.getElementById('skip').addEventListener('click', () => { STOPS.forEach((_, i) => show(i)); S.x = END_X; finish(); });
+document.getElementById('replay').addEventListener('click', reset);
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { setAuto(false); S.held = -1; e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { setAuto(false); S.held = 1; e.preventDefault(); }
+  else if (e.key === ' ' && S.auto) { S.wait = 0; e.preventDefault(); }
+});
+addEventListener('keyup', e => { if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) S.held = 0; });
+if (new URLSearchParams(location.search).has('auto')) setAuto(true);
+requestAnimationFrame(tick);
+if (EMBED && parent !== window) new ResizeObserver(() => parent.postMessage({ journeyHeight: document.body.offsetHeight }, location.origin)).observe(document.body);
+</script>
+</body>
+</html>
