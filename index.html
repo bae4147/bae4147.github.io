@@ -18,6 +18,10 @@
 
     .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
     .hero .bio { font-size: 16px; line-height: 1.65; color: #333; max-width: 720px; margin: 0 0 12px; }
+    .hero .bio a { color: #1f1f1f; font-weight: 600; text-underline-offset: 3px; }
+    .hero .bio strong { color: #1f1f1f; font-weight: 600; }
+    .hero .bio .nowrap { white-space: nowrap; }
+    .hero .bio .mark { height: 18px; width: auto; vertical-align: -3px; margin-right: 5px; }
 
     /* Venn */
     .venn-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; }
@@ -159,17 +163,20 @@
     <section class="hero">
       <h1>Hi, I'm Seunghyun.</h1>
       <p class="bio">
-        I am a first-year Ph.D. student in Organizational Behavior at the Fisher College of Business, The Ohio State
-        University, working with <a href="https://fisher.osu.edu/people/lee.7313" target="_blank" rel="noopener">Prof. Hun Lee</a>
-        on evidence-based management. My current research explores how generative AI can help practitioners use
-        research evidence in their decision-making. Previously, I worked with
+        I am a first-year Ph.D. student in <strong>Organizational Behavior</strong> at the Fisher College of Business,
+        <span class="nowrap"><img class="mark" src="assets/img/osu-logo.png" alt=""><strong>The Ohio State University</strong></span>, working with
+        <a href="https://fisher.osu.edu/people/lee.7313" target="_blank" rel="noopener">Prof. Hun Lee</a>
+        on <strong>evidence-based management</strong>. My current research explores how
+        generative AI can help practitioners use research evidence in their decision-making.
+        Previously, I worked with
         <a href="https://snu-laal.com/" target="_blank" rel="noopener">Prof. Taesup Kim</a> and
-        <a href="https://hyunwoopark.com/" target="_blank" rel="noopener">Prof. Hyunwoo Park</a> at Seoul National
-        University on LLMs and human–AI interaction.
+        <a href="https://hyunwoopark.com/" target="_blank" rel="noopener">Prof. Hyunwoo Park</a> at
+        <span class="nowrap"><img class="mark" src="assets/img/snu-logo.webp" alt=""><strong>Seoul National University</strong></span>
+        on <strong>LLMs and human–AI interaction</strong>.
       </p>
       <p class="bio">
-        I love designing tools and methods for capturing, quantifying, and representing human cognition, behavior,
-        and affect.
+        I love designing <strong>tools and methods</strong> for capturing, quantifying, and representing human
+        cognition, behavior, and affect.
       </p>
     </section>
 
