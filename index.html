@@ -18,61 +18,60 @@
 </head>
 <body>
 
-<nav class="nav" aria-label="Sections">
+<nav class="nav" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="#top">Seunghyun Bae</a>
     <ul>
-      <li><a href="#interests">Research</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#projects">AI Projects</a></li>
-      <li><a href="#apps">Apps &amp; Web</a></li>
+      <li><a href="cv.html">CV</a></li>
     </ul>
   </div>
 </nav>
 
-<main id="top">
+<div class="layout wrap" id="top">
 
-  <!-- ===== Hero ===== -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-text">
-        <h1>Seunghyun Bae</h1>
-        <p class="role">
-          Ph.D. Student in Management (Organizational Behavior)<br>
-          Fisher College of Business, The Ohio State University
-        </p>
-        <div class="bio">
-          <p>
-            I design and build <strong>tools that people find useful</strong>. My approach involves abstracting
-            complex information and crafting interactions that help people understand and act on it.
-            I currently work with Hun Lee (OSU) and Hyunwoo Park (SNU) on
-            <strong>generative AI for evidence-based managerial decision-making</strong>.
-          </p>
-          <p>
-            Before joining Ohio State, I earned an M.S. in Data Science at Seoul National University, where I was a
-            research assistant at the
-            <a href="https://www.snu-laal.com/" target="_blank" rel="noopener">Learning and Adaptation Algorithms Lab</a>,
-            advised by
-            <a href="https://scholar.google.com/citations?user=7V7yNeoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Taesup Kim</a>.
-            There I worked on reasoning in large language models, a legal QA benchmark, and how LLM assistance
-            shapes critical thinking.
-          </p>
-          <p>
-            I hold a B.B.A. from <a href="https://www.yonsei.ac.kr/" target="_blank" rel="noopener">Yonsei University</a>.
-            Along the way I worked as a product manager at a startup and designed, built, and launched several
-            mobile apps, which is where my interest in how people interact with technology began.
-          </p>
-        </div>
-        <p class="links">
-          <a href="mailto:bae.332@osu.edu">Email</a> /
-          <a href="https://linkedin.com/in/sh-bae" target="_blank" rel="noopener">LinkedIn</a> /
-          <a href="https://scholar.google.com/citations?user=9f6r3qcAAAAJ" target="_blank" rel="noopener">Google Scholar</a> /
-          <a href="assets/CV_Seunghyun_Bae.pdf" target="_blank" rel="noopener">CV</a>
-        </p>
-      </div>
-      <img class="hero-photo" src="assets/img/profile.png" width="348" height="499" alt="Portrait of Seunghyun Bae">
-    </div>
+  <!-- ===== Sidebar: photo and education ===== -->
+  <aside class="sidebar">
+    <img class="portrait" src="assets/img/profile-crop.png" width="300" height="225" alt="Portrait of Seunghyun Bae">
+    <p class="side-links">
+      <a href="https://scholar.google.com/citations?user=9f6r3qcAAAAJ" target="_blank" rel="noopener">Scholar</a>
+      <a href="https://linkedin.com/in/sh-bae" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:bae.332@osu.edu">Email</a>
+    </p>
+
+    <h2 class="side-title">Education</h2>
+    <table class="side-table">
+      <tr><th>2026 - Now</th><td>Ph.D. Student (Management)<span class="school">Ohio State Univ.</span></td></tr>
+      <tr><th>2024 - 2026</th><td>M.S. (Data Science)<span class="school">Seoul Nat'l Univ.</span></td></tr>
+      <tr><th>2017 - 2024</th><td>B.B.A. (Business Management)<span class="school">Yonsei Univ.</span></td></tr>
+      <tr><th>2019 - 2020</th><td>Exchange (Statistics)<span class="school">UCLA</span></td></tr>
+    </table>
+  </aside>
+
+  <main class="content">
+
+  <!-- ===== Intro ===== -->
+  <section class="intro-section">
+    <h1>Seunghyun Bae</h1>
+    <p class="intro-lead">
+      I am a Ph.D. student in <strong>Management (Organizational Behavior)</strong> at the
+      <strong>Fisher College of Business, The Ohio State University</strong>. I design and build
+      <strong>tools that people find useful</strong>. My approach involves abstracting complex information and
+      crafting interactions that help people understand and act on it. I currently work with Hun Lee on <strong>generative AI for evidence-based managerial decision-making</strong>.
+    </p>
+    <p>
+      Before joining Ohio State, I earned an M.S. in Data Science at Seoul National University, where I was a
+      research assistant at the
+      <a href="https://www.snu-laal.com/" target="_blank" rel="noopener">Learning and Adaptation Algorithms Lab</a>,
+      advised by
+      <a href="https://scholar.google.com/citations?user=7V7yNeoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Taesup Kim</a>.
+      There I worked on reasoning in large language models, a legal QA benchmark, and how LLM assistance shapes
+      critical thinking.
+    </p>
+    <p>
+      I hold a B.B.A. from <a href="https://www.yonsei.ac.kr/" target="_blank" rel="noopener">Yonsei University</a>.
+      Along the way I worked as a product manager at a startup and designed, built, and launched several mobile
+      apps, which is where my interest in how people interact with technology began.
+    </p>
   </section>
 
   <!-- ===== Research interests ===== -->
@@ -92,8 +91,8 @@
     </div>
   </section>
 
-  <!-- ===== News ===== -->
-  <section id="news">
+  <!-- ===== News (hidden: remove the two "hidden" attributes to show it again) ===== -->
+  <section id="news" hidden>
     <div class="wrap">
       <h2>News</h2>
       <ul class="news">
@@ -114,6 +113,13 @@
       <h2>Publications</h2>
 
       <article class="entry">
+        <div class="entry-figure">
+          <a href="assets/img/pub-chi-results.png" target="_blank" rel="noopener"><img class="main-fig" src="assets/img/pub-chi-results.png" loading="lazy" alt="Review quality with and without LLM assistance: experienced researchers improve, novice researchers decline on average"></a>
+          <div class="subfigs">
+            <a href="assets/img/pub-chi-design.png" target="_blank" rel="noopener"><img src="assets/img/pub-chi-design.png" loading="lazy" alt="Study design: two counterbalanced sessions of reading, question answering and review, one with an LLM"></a>
+            <a href="assets/img/pub-chi-dimensions.png" target="_blank" rel="noopener"><img src="assets/img/pub-chi-dimensions.png" loading="lazy" alt="Change in each critical thinking rubric dimension for experienced and novice researchers"></a>
+          </div>
+        </div>
         <div class="entry-body">
           <h3>Supporting or Hindering? Understanding the Divergent Effects of LLM Assistance on Critical Thinking in Academic Reading</h3>
           <p class="authors"><span class="me">Bae, S.</span>, Song, H., Jeon, H., Kim, T., &amp; Suh, B.</p>
@@ -122,13 +128,17 @@
             <span class="dot">●</span>
             <a href="https://doi.org/10.1145/3772363.3798788" target="_blank" rel="noopener">PAPER</a>
           </p>
-          <!-- TODO: add a figure and a Motivation / Key Findings summary for this paper. -->
+          <dl class="wwr">
+            <dt>Why</dt><dd>LLM-assisted reading is common among student researchers, but its effect on critical thinking is unclear.</dd>
+            <dt>What</dt><dd>A counterbalanced study in which 13 HCI researchers (5 experienced, 8 novice) read and reviewed papers with and without an LLM.</dd>
+            <dt>Result</dt><dd>LLM assistance <strong>improved critical thinking for experienced researchers</strong> (+0.20) but <strong>lowered it for novices</strong> on average (−0.13).</dd>
+          </dl>
         </div>
       </article>
 
       <article class="entry">
         <div class="entry-figure">
-          <img src="assets/img/pub-legalqa.png" loading="lazy" alt="Examples of hierarchical, cross-referenced statutes from the Korea National Law Information Center">
+          <a href="assets/img/pub-legalqa.png" target="_blank" rel="noopener"><img class="main-fig" src="assets/img/pub-legalqa.png" loading="lazy" alt="Examples of hierarchical, cross-referenced statutes from the Korea National Law Information Center"></a>
         </div>
         <div class="entry-body">
           <h3>Evaluating Structure-Aware Retrieval and Safety in Statute-Centric Legal QA</h3>
@@ -138,24 +148,20 @@
             <span class="dot">●</span>
             <a href="https://aclanthology.org/2026.acl-long.2112/" target="_blank" rel="noopener">PAPER</a>
           </p>
-          <p>
-            <span class="label">Motivation</span>
-            Legal QA benchmarks mostly focus on case law and overlook <strong>statute-centric regulatory reasoning</strong>,
-            where the evidence for one answer is spread across <strong>hierarchical, cross-referenced documents</strong>.
-          </p>
-          <p>
-            <span class="label">Key Findings</span>
-            We introduce <strong>SearchFireSafety</strong>, a benchmark built on fire-safety regulations with two tracks:
-            real questions that require citation-aware retrieval, and partial-context scenarios that test hallucination
-            and refusal. Structure-aware, graph-guided retrieval improves performance, while domain-adapted models
-            <strong>hallucinate more when key statutory evidence is missing</strong>.
-          </p>
+          <dl class="wwr">
+            <dt>Why</dt><dd>Legal QA benchmarks focus on case law and overlook statute-centric reasoning, where evidence is spread across hierarchical, cross-referenced documents.</dd>
+            <dt>What</dt><dd><strong>SearchFireSafety</strong>, a benchmark on fire-safety regulations that tests citation-aware retrieval and safe behavior when context is missing.</dd>
+            <dt>Result</dt><dd>Graph-guided retrieval improves performance, while domain-adapted models <strong>hallucinate more when key statutory evidence is missing</strong>.</dd>
+          </dl>
         </div>
       </article>
 
       <article class="entry">
         <div class="entry-figure">
-          <img src="assets/img/pub-aid-1.png" loading="lazy" alt="Adaptive Injection Decoding: the word “Well” is injected when the end-of-sequence token appears among the top-k candidates">
+          <a href="assets/img/pub-aid-1.png" target="_blank" rel="noopener"><img class="main-fig" src="assets/img/pub-aid-1.png" loading="lazy" alt="Adaptive Injection Decoding: the word “Well” is injected when the end-of-sequence token appears among the top-k candidates"></a>
+          <div class="subfigs">
+            <a href="assets/img/pub-aid-2.png" target="_blank" rel="noopener"><img src="assets/img/pub-aid-2.png" loading="lazy" alt="Results figure for Adaptive Injection Decoding"></a>
+          </div>
         </div>
         <div class="entry-body">
           <h3>“Well, Keep Thinking”: Enhancing LLM Reasoning with Adaptive Injection Decoding</h3>
@@ -168,34 +174,47 @@
             <span class="dot">●</span>
             <a href="https://underline.io/events/485/posters/20542/poster/121889-well-keep-thinking-enhancing-llm-reasoning-with-adaptive-injection-decoding?tab=Poster" target="_blank" rel="noopener">POSTER</a>
           </p>
-          <p>
-            <span class="label">Motivation</span>
-            LLMs often <strong>terminate reasoning prematurely</strong>, especially when uncertainty spikes, leading to
-            unstable outputs and low accuracy. Existing decoding strategies lack mechanisms to regulate model
-            uncertainty during generation.
-          </p>
-          <p>
-            <span class="label">Goal</span>
-            We propose Adaptive Injection Decoding (AID), a training-free decoding method that dynamically injects
-            subtle reflective cues (e.g., “Well”) when &lt;eos&gt; appears within the top-k candidates, encouraging the
-            model to continue reasoning instead of stopping too early.
-          </p>
-          <div class="figure-inline">
-            <img src="assets/img/pub-aid-2.png" loading="lazy" alt="Results figure for Adaptive Injection Decoding">
-            <p>
-              <span class="label">Key Findings</span>
-              AID significantly improves <strong>reasoning accuracy</strong> across diverse benchmarks (e.g., GSM8K with
-              LLaMA-8B: 15.6% → 50.6%), while also reducing output variance and token usage. These results show that
-              subtle linguistic cues can <strong>effectively modulate model uncertainty</strong>, enabling more
-              self-regulated reasoning during generation.
-            </p>
-          </div>
+          <dl class="wwr">
+            <dt>Why</dt><dd>LLMs often <strong>stop reasoning too early</strong>, which leads to unstable and inaccurate answers.</dd>
+            <dt>What</dt><dd>Adaptive Injection Decoding (AID), a training-free method that injects a short cue (e.g., “Well”) when &lt;eos&gt; appears among the top-k candidates.</dd>
+            <dt>Result</dt><dd>Higher <strong>reasoning accuracy</strong> across benchmarks (e.g., GSM8K with LLaMA-8B: 15.6% → 50.6%), with lower output variance and token usage.</dd>
+          </dl>
         </div>
       </article>
 
       <p class="note">* Equal contribution.</p>
+    </div>
+  </section>
 
-      <h3 class="subhead">Working Paper</h3>
+  <!-- ===== Working projects ===== -->
+  <section id="working">
+    <div class="wrap">
+      <h2>Working Projects</h2>
+
+      <article class="entry">
+        <div class="entry-figure">
+          <div class="slideshow">
+            <img src="assets/img/work-poster-game.png" loading="lazy" alt="Pixel-art virtual hall where visitors walk between rooms and talk to faculty characters">
+            <img src="assets/img/work-poster-poster.png" loading="lazy" alt="Interactive poster of a faculty paper with a podcast player and an AI chat panel">
+          </div>
+        </div>
+        <div class="entry-body">
+          <h3>Fisher Poster Studio</h3>
+          <p class="meta">
+            <span class="venue">Ongoing</span>
+            <span class="dot">●</span>
+            <a href="https://fisher-poster-voice.sh-bae.workers.dev/p/t3gbyuv5bn" target="_blank" rel="noopener">DEMO</a>
+          </p>
+          <p>
+            A project that uses multimodal AI to let people meet the research of Fisher faculty in a game-like
+            virtual space. In the studio, a faculty member turns a published paper into an
+            <strong>interactive poster</strong>: visitors click a panel to zoom in and hear the author explain it in
+            an AI version of the author's own voice, and can ask an AI version of the author questions about the
+            paper.
+          </p>
+          <ul class="tags"><li>Multimodal AI</li><li>HCI</li><li>Science Communication</li></ul>
+        </div>
+      </article>
 
       <article class="entry">
         <div class="entry-body">
@@ -221,8 +240,8 @@
         <div class="entry-body">
           <h3>Voice-Based Agentic System for Visually Impaired Online Shoppers</h3>
           <p>
-            Developed a multimodal RAG system that integrates e-commerce product images and text to provide spoken
-            product specifications for visually impaired shoppers.
+            Developed a multimodal RAG system that integrates e-commerce product images, descriptions, metadata, and alt
+            text to provide spoken product specifications for visually impaired shoppers.
           </p>
           <ul class="tags"><li>Multimodal RAG</li><li>HCI</li><li>Accessibility</li></ul>
         </div>
@@ -273,83 +292,62 @@
   <!-- ===== Apps & web ===== -->
   <section id="apps">
     <div class="wrap">
-      <h2>Mobile App/Web Projects</h2>
+      <h2>Software Design &amp; Development</h2>
+      <div class="made-with" aria-label="Tools I used to design and build these projects">
+        <span class="badge"><i style="background:#a259ff"></i>Figma</span>
+        <span class="badge"><i style="background:#02569b"></i>Flutter</span>
+        <span class="badge"><i style="background:#4b39ef"></i>FlutterFlow</span>
+        <span class="badge"><i style="background:#146ef5"></i>Webflow</span>
+      </div>
       <p class="intro">
-        These are projects that I planned, designed, and developed. They were created either as personal
-        initiatives or commissioned works, and some have been officially launched on the App Store.
+        These are projects I handled independently: I designed, developed, launched, and ran them as live services.
       </p>
 
       <div class="cards">
         <article class="card">
           <img src="assets/img/app-labweb.png" loading="lazy" alt="Screenshot of the Learning and Adaptation Algorithms Lab website">
           <h3>Lab Web</h3>
-          <p>
-            I designed and developed the <strong>official website of my former research group</strong> (Learning and
-            Adaptation Algorithms Lab, SNU), creating a clear and engaging space to present its
-            <strong>projects, publications, and team members</strong>.
-          </p>
-          <p>Check out at: <a href="https://www.snu-laal.com/" target="_blank" rel="noopener">https://www.snu-laal.com/</a></p>
+          <p>The official website of my former research group (Learning and Adaptation Algorithms Lab, SNU), which I designed and developed.</p>
         </article>
 
         <article class="card">
           <img src="assets/img/app-gifticano.png" loading="lazy" alt="Gifticano app screens">
           <h3>Gifticano</h3>
-          <p>
-            Gifticano is a mobile app that turns <strong>large gift cards that must be used in a single
-            transaction</strong> into multiple <strong>Starbucks Americano coupons</strong>, a simple fix for a common
-            inconvenience. I led the entire process from <strong>planning and design</strong> to
-            <strong>development and launch</strong>. Shortly after release, the app ranked in the
-            <strong>Top 100 of the Food &amp; Beverage category</strong> on the Korean App Store.
-          </p>
+          <p>A mobile app that splits a large gift card, which normally must be used in one purchase, into several Starbucks Americano coupons. I planned, designed, developed, and launched it. It ranked in the <strong>Top 100 of the Food &amp; Beverage category</strong> on the Korean App Store.</p>
         </article>
 
         <article class="card">
           <img src="assets/img/app-finale.png" loading="lazy" alt="Finale app screens">
           <h3>Finale</h3>
           <p class="kind">Freelance Development</p>
-          <p>
-            I developed a <strong>management system</strong> for a sports team as a freelance project. The platform
-            brings together <strong>course registration</strong>, <strong>student management</strong>, and a
-            <strong>community forum</strong> in one place. I handled everything, from <strong>design and
-            development</strong> of <strong>web and mobile</strong> to <strong>database management</strong> and
-            <strong>maintenance</strong>. The system supported <strong>1,000+ active students</strong> and ran
-            smoothly for over two years.
-          </p>
+          <p>A class registration and student management system with a community forum, built for a sports team. I designed, developed, and maintained the web app, the mobile app, and the database. It served <strong>1,000+ active students</strong> for over two years.</p>
         </article>
 
         <article class="card">
           <img src="assets/img/app-plantgame.png" loading="lazy" alt="Pixel-art screens from Plant Game">
           <h3>Plant Game</h3>
-          <p>
-            An idle <strong>lo-fi game where players grow virtual plants</strong>. Once fully grown, players can
-            purchase real plants that resemble their virtual ones. I designed all pixel art and developed the game
-            prototype, with background music composed by a teammate. This project won the FlutterFlow Game
-            Hackathon 2022, hosted by FlutterFlow Inc.
-          </p>
-          <p>Check out the demo at: <a href="https://www.youtube.com/watch?v=fMGjzn5kbeA" target="_blank" rel="noopener">https://www.youtube.com/watch?v=fMGjzn5kbeA</a></p>
+          <p>An idle lo-fi game where players grow virtual plants and can then buy real plants that resemble them. I made the pixel art and the game prototype; a teammate composed the music. <strong>Winner of the FlutterFlow Game Hackathon 2022.</strong></p>
+          <p><a href="https://www.youtube.com/watch?v=fMGjzn5kbeA" target="_blank" rel="noopener">Watch the demo</a></p>
         </article>
 
         <article class="card">
           <img src="assets/img/app-msevent.jpg" loading="lazy" alt="MBTI test app at the Microsoft Windows 11 Experience Event">
           <h3>Microsoft Windows 11 Experience Event</h3>
           <p class="kind">Freelance Development</p>
-          <p>
-            For the <strong>Microsoft Windows 11 Experience Event</strong>, I developed an <strong>MBTI test
-            application</strong> as an outsourced project. The app was designed to handle <strong>high visitor
-            traffic</strong> on-site, delivering a smooth and stable experience throughout the event.
-          </p>
+          <p>An MBTI test app for the Microsoft Windows 11 Experience Event, built to stay stable under heavy on-site visitor traffic.</p>
         </article>
 
         <article class="card">
           <!-- TODO: add a screenshot for Ellie. -->
           <h3>Ellie</h3>
-          <p>A phone call app for emotional support. I built it independently, from UI/UX design to development and deployment.</p>
+          <p>A phone call app for emotional support.</p>
         </article>
       </div>
     </div>
   </section>
 
-</main>
+  </main>
+</div>
 
 <footer>
   <div class="wrap">
