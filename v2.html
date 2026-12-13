@@ -17,9 +17,7 @@
     .kicker { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
 
     .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
-    .want { font-size: 21px; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; max-width: 720px; margin: 0 0 14px; }
-    .want mark { background: linear-gradient(transparent 62%, #fff200 62%); color: inherit; }
-    .hero .now { font-size: 14px; color: #444; max-width: 720px; }
+    .hero .bio { font-size: 16px; line-height: 1.65; color: #333; max-width: 720px; margin: 0 0 12px; }
 
     /* Venn */
     .venn-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; }
@@ -74,6 +72,15 @@
     .cur-thumb { aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .cur-thumb img { width: 100%; height: 100%; object-fit: contain; }
     .cur-thumb.cover img { object-fit: cover; }
+    /* Thumbnail that plays four captioned steps (4 s each) */
+    .cur-thumb.steps { position: relative; background: #14132a; border-color: #14132a; }
+    .cur-thumb.steps .step { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 24px; opacity: 0; animation: step4 16s infinite; }
+    .cur-thumb.steps .step:nth-child(2) { animation-delay: 4s; }
+    .cur-thumb.steps .step:nth-child(3) { animation-delay: 8s; }
+    .cur-thumb.steps .step:nth-child(4) { animation-delay: 12s; }
+    .cur-thumb.steps em { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; line-height: 24px; padding: 0 10px; font-style: normal; font-size: 11.5px; font-weight: 600; color: #fff; background: #14132a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @keyframes step4 { 0% { opacity: 0; } 2%, 25% { opacity: 1; } 27%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cur-thumb.steps .step { animation: none; } .cur-thumb.steps .step:first-child { opacity: 1; } }
     .cur-text { display: grid; gap: 5px; }
     .cur-text .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
     .cur-title { font-size: 16px; font-weight: 600; line-height: 1.35; }
@@ -114,7 +121,6 @@
       .work-grid { grid-template-columns: 1fr 1fr; }
       .cur-row { grid-template-columns: 1fr; gap: 12px; }
       .pub-thumb { flex-basis: 96px; height: 72px; }
-      .want { font-size: 18px; }
     }
   </style>
 </head>
@@ -154,13 +160,17 @@
     <!-- ===== 1. What I want to do ===== -->
     <section class="hero">
       <h1>Hi, I'm Seunghyun.</h1>
-      <p class="want">
-        I want to <mark>design and build tools that people find useful</mark>, and to
-        <mark>measure whether they work</mark> as intended.
+      <p class="bio">
+        I am a first-year Ph.D. student in Organizational Behavior at the Fisher College of Business, The Ohio State
+        University. I currently work with <a href="https://fisher.osu.edu/people/lee.7313" target="_blank" rel="noopener">Prof. Hun Lee</a>
+        on evidence-based management: how generative AI can help people in the workplace use academic evidence in
+        their decisions. Before joining Ohio State, I did research on LLMs and HCI at Seoul National University,
+        advised by <a href="https://snu-laal.com/" target="_blank" rel="noopener">Prof. Taesup Kim</a> and
+        <a href="https://hyunwoopark.com/" target="_blank" rel="noopener">Prof. Hyunwoo Park</a>.
       </p>
-      <p class="now">
-        Ph.D. student in Management (Organizational Behavior) at the Fisher College of Business, The Ohio State
-        University. Currently working with Hun Lee on generative AI for evidence-based managerial decision-making.
+      <p class="bio">
+        I love designing tools and methods for capturing, quantifying, and representing human cognition, behavior,
+        and affect.
       </p>
     </section>
 
@@ -317,7 +327,9 @@ const curList = document.getElementById('current-list');
 WORK.filter(w => w.group === 'cur').forEach(w => {
   const a = document.createElement('a');
   a.className = 'cur-row'; a.href = workUrl(w.id);
-  a.innerHTML = `<span class="cur-thumb${w.cover ? ' cover' : ''}"><img src="${img(w.thumb)}" loading="lazy" alt=""></span>
+  a.innerHTML = `${w.frames
+      ? `<span class="cur-thumb steps">${w.frames.map(([f, cap]) => `<span class="step"><img src="${img(f)}" loading="lazy" alt=""><em>${cap}</em></span>`).join('')}</span>`
+      : `<span class="cur-thumb${w.cover ? ' cover' : ''}"><img src="${img(w.thumb)}" loading="lazy" alt=""></span>`}
     <span class="cur-text"><span class="tag">${w.kind}</span><span class="cur-title">${w.title}</span><span class="cur-sum">${w.summary || ''}</span><span class="cur-more">Read more →</span></span>`;
   curList.append(a);
 });

@@ -57,6 +57,7 @@ const WORK = [
     links: [['Paper', 'https://doi.org/10.1145/3772363.3798788'], ['Poster (PDF)', 'assets/docs/chi-ea-2026-poster.pdf']] },
   { id: 'poster', group: 'cur', kind: 'Working project', short: 'Fisher Poster Studio', dom: 'CD', pos: [182, 300], thumb: 'work-poster-game.png', cover: true,
     title: 'Fisher Poster Studio', authors: 'Ongoing',
+    frames: [['work-poster-game.png', '1 · Walk through a virtual campus'], ['work-poster-poster.png', '2 · Open a paper as an interactive poster'], ['work-poster-podcast.png', '3 · Listen to the author’s AI voice'], ['work-poster-chat.png', '4 · Ask the AI author your questions']],
     summary: 'A virtual poster session in a game-like space. Visitors walk up to an interactive poster of a Fisher faculty paper, hear it explained in an AI version of the author’s voice, and ask their own questions.', figs: ['work-poster-game.png', 'work-poster-poster.png'],
     body: '<p>A project that uses multimodal AI to let people meet the research of Fisher faculty in a game-like virtual space. A faculty member turns a published paper into an <strong>interactive poster</strong>: visitors click a panel to hear the author explain it in an AI version of the author\'s own voice, and can ask an AI version of the author questions about the paper.</p>',
     links: [['Demo', 'https://fisher-poster-voice.sh-bae.workers.dev/p/t3gbyuv5bn']] },
@@ -97,6 +98,12 @@ const WORK = [
   { id: 'jd', group: 'ai', kind: 'AI tool · SpaceY Inc.', short: 'Job description generator', dom: 'CD', pos: [166, 258], thumb: 'proj-jd.webp', cover: true,
     title: 'Automated Job Description Generator from Client Meetings', authors: 'Product Manager, SpaceY Inc. · 2022 – 2023', figs: [],
     body: '<p>Built an AI tool that transforms unstructured client meeting information into structured job descriptions to support recruiting decisions.</p>', links: [] },
+  { id: 'birds', group: 'ai', kind: 'AI project', short: 'Bird classification', dom: 'C', pos: [150, 104], thumb: 'proj-birds.png', cover: true,
+    title: 'Bird Species Classification without Pre-trained Weights', authors: 'Course project', figs: ['proj-birds.png'],
+    body: '<p>Built a training pipeline with a Wide ResNet initialized from scratch, applying two-stage fine-tuning (CIFAR-100 → CUB-200 via FixRes) and data augmentation (AugMix, Mixup). Achieved <strong>66.14% accuracy on CUB-200</strong>, ranking Top 2 in class. Also explored Dynamic MLP extensions to integrate spatial–temporal priors for fine-grained recognition.</p>', links: [] },
+  { id: 'kd', group: 'ai', kind: 'AI project', short: 'Knowledge distillation', dom: 'C', pos: [205, 80], thumb: 'proj-kd.png', cover: true,
+    title: 'Knowledge Distillation for CIFAR-100 dataset', authors: 'Course project', figs: ['proj-kd.png'],
+    body: '<p>Enhanced MobileNet-V2 performance using ResNet-50 as a teacher, implementing Decoupled Knowledge Distillation (DKD) and integrating Logit Standardization and ND Loss for improved feature alignment and logit matching. Achieved 56.36% on CUB-200.</p>', links: [] },
   { id: 'gifticano', group: 'ux', kind: 'Mobile app', short: 'Gifticano', dom: 'D', pos: [262, 412], thumb: 'app-gifticano.png',
     title: 'Gifticano', authors: 'Designed, developed, and launched independently', figs: ['app-gifticano.png'],
     body: '<p>A mobile app that splits a large gift card, which normally must be used in one purchase, into several Starbucks Americano coupons. It ranked in the <strong>Top 100 of the Food &amp; Beverage category</strong> on the Korean App Store.</p>', links: [] },
@@ -115,4 +122,4 @@ const WORK = [
     body: '<p>An MBTI test app for the Microsoft Windows 11 Experience Event, built to stay stable under heavy on-site visitor traffic.</p>', links: [] },
 ];
 /* Order of the detail pages (previous / next). */
-const ORDER = ['chi', 'legal', 'aid', 'ebm', 'poster', 'voice', 'jd', 'gifticano', 'finale', 'plant', 'labweb', 'ms'];
+const ORDER = ['chi', 'legal', 'aid', 'ebm', 'poster', 'voice', 'jd', 'birds', 'kd', 'gifticano', 'finale', 'plant', 'labweb', 'ms'];
