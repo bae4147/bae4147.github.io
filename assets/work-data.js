@@ -1,4 +1,4 @@
-/* Shared data: one list drives the Venn diagram and the lists on the home page (v2.html) and the detail pages (work.html). */
+/* Shared data: one list drives the Venn diagram and the lists on the home page (index.html) and the detail pages (work.html). */
 const DOMAINS = {
   C: { name: 'Computing', sub: 'AI/ML, LLMs, NLP, Data Science', color: '#8fd3ff', line: '#3aa0e0' },
   B: { name: 'Behavioral Sciences', sub: 'Organizational Behavior, Psychology, Research Methods', color: '#ffc38f', line: '#f08a2e' },

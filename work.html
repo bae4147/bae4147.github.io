@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work — Seunghyun Bae (prototype)</title>
+  <title>Work — Seunghyun Bae</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,9 +77,9 @@
 
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="v2.html">Seunghyun Bae</a>
+    <a class="brand" href="index.html">Seunghyun Bae</a>
     <ul>
-      <li><a href="v2.html">Home</a></li>
+      <li><a href="index.html">Home</a></li>
       <li><a href="cv.html">CV</a></li>
     </ul>
   </div>
@@ -90,7 +90,6 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Seunghyun Bae</span>
-    <span>Prototype v2</span>
   </div>
 </footer>
 
@@ -102,7 +101,7 @@ const id = new URLSearchParams(location.search).get('id');
 const w = WORK.find(x => x.id === id);
 
 if (!w) {
-  page.innerHTML = '<a class="back" href="v2.html">← Home</a><h1>Page not found</h1><p>This item does not exist.</p>';
+  page.innerHTML = '<a class="back" href="index.html">← Home</a><h1>Page not found</h1><p>This item does not exist.</p>';
 } else {
   const [anchor, sectionName] = w.pub ? ['pubs', 'Publications'] : SECTION[w.group];
   const figs = w.figs.map(f => Array.isArray(f) ? f : [f, '']);
@@ -111,7 +110,7 @@ if (!w) {
   const i = ORDER.indexOf(w.id), prev = WORK.find(x => x.id === ORDER[i - 1]), next = WORK.find(x => x.id === ORDER[i + 1]);
   document.title = `${w.short} — Seunghyun Bae`;
   page.innerHTML = `
-    <a class="back" href="v2.html#${anchor}">← ${sectionName}</a>
+    <a class="back" href="index.html#${anchor}">← ${sectionName}</a>
     <div class="tag">${w.kind}</div>
     <h1>${w.title}</h1>
     <p class="byline">${byline}</p>

@@ -4,19 +4,127 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seunghyun Bae</title>
-  <meta name="description" content="Seunghyun Bae — Ph.D. student in Management (Organizational Behavior) at the Fisher College of Business, The Ohio State University.">
-  <meta property="og:title" content="Seunghyun Bae">
-  <meta property="og:description" content="Ph.D. student in Management (Organizational Behavior), Fisher College of Business, The Ohio State University.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/profile.png">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ===== Home page styles ===== */
+    body { color: #1f1f1f; }
+    .content section { border-bottom: 0; padding: 34px 0; }
+    .content h2 { margin-bottom: 6px; }
+    .kicker { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+
+    .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .hero .bio { font-size: 16px; line-height: 1.65; color: #333; max-width: 720px; margin: 0 0 12px; }
+
+    /* Venn */
+    .venn-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+    .venn svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .venn circle { mix-blend-mode: multiply; transition: opacity .2s; }
+    .venn .dom-label { font-size: 15px; font-weight: 700; }
+    .venn .dom-sub { font-size: 10.5px; fill: #555; }
+    .venn .pill rect { fill: #fff; stroke: #1f1f1f; stroke-width: 1; }
+    .venn .pill text { font-size: 10.5px; font-weight: 600; fill: #1f1f1f; }
+    .venn .pill.link { cursor: pointer; }
+    .venn .pill.link:hover rect, .venn .pill.link:focus rect { fill: #1f1f1f; }
+    .venn .pill.link:hover text, .venn .pill.link:focus text { fill: #fff; }
+    .venn .pill.plain rect { stroke-dasharray: 3 2; stroke: #777; }
+    .venn .pill.plain text { fill: #555; font-weight: 500; }
+    .venn .pill.dim { opacity: .15; }
+    .weapons { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .weapons li { border-left: 4px solid; padding: 6px 0 6px 12px; font-size: 13px; cursor: default; }
+    .weapons strong { display: block; font-size: 14px; }
+    .weapons span { color: #555; }
+    .venn-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+    /* Design view */
+    .design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .design-card { border: 1px solid #d5d9df; border-radius: 10px; padding: 16px; }
+    .design-card .num { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+    .design-card h3 { font-size: 15.5px; margin: 6px 0 8px; }
+    .design-card p { font-size: 13px; margin: 0; color: #444; }
+    .loop { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: 13px; font-weight: 600; }
+    .loop span { border: 1px solid #1f1f1f; border-radius: 999px; padding: 5px 14px; background: #fff; }
+    .loop i { font-style: normal; color: var(--muted); }
+
+    /* Work grid */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filters button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 999px; border: 1px solid #c5cbd1; background: #fff; cursor: pointer; }
+    .filters button[aria-pressed="true"] { background: #1f1f1f; color: #fff; border-color: #1f1f1f; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .work { display: block; text-decoration: none; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .work .thumb { aspect-ratio: 4 / 3; background: #f4f5f7; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .work .thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform .25s; }
+    .work .thumb.cover img { object-fit: cover; }
+    .work .thumb .no-img { padding: 16px; font-size: 13px; font-weight: 600; color: #555; text-align: center; }
+    .work:hover .thumb img, .work:focus-visible .thumb img { transform: scale(1.04); }
+    .work .tag { display: block; margin-top: 9px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .work .name { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
+    .group-title { font-size: 15px; font-weight: 700; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .group-title:first-child { margin-top: 8px; }
+    .work[hidden] { display: none; }
+    /* Current research: intro text, then one project per row */
+    .cur-intro { font-size: 15.5px; line-height: 1.65; color: #333; margin: 0 0 22px; }
+    .cur-list { display: grid; }
+    .cur-row { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center; padding: 18px 0; border-top: 1px dotted #c5cbd1; text-decoration: none; color: inherit; }
+    .cur-thumb { aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .cur-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .cur-thumb.cover img { object-fit: cover; }
+    /* Thumbnail that plays four captioned steps (4 s each) */
+    .cur-thumb.steps { position: relative; background: #14132a; border-color: #14132a; }
+    .cur-thumb.steps .step { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 24px; opacity: 0; animation: step4 16s infinite; }
+    .cur-thumb.steps .step:nth-child(2) { animation-delay: 4s; }
+    .cur-thumb.steps .step:nth-child(3) { animation-delay: 8s; }
+    .cur-thumb.steps .step:nth-child(4) { animation-delay: 12s; }
+    .cur-thumb.steps em { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; line-height: 24px; padding: 0 10px; font-style: normal; font-size: 11.5px; font-weight: 600; color: #fff; background: #14132a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @keyframes step4 { 0% { opacity: 0; } 2%, 25% { opacity: 1; } 27%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cur-thumb.steps .step { animation: none; } .cur-thumb.steps .step:first-child { opacity: 1; } }
+    .cur-text { display: grid; gap: 5px; }
+    .cur-text .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .cur-title { font-size: 16px; font-weight: 600; line-height: 1.35; }
+    .cur-sum { font-size: 13.5px; line-height: 1.55; color: #555; }
+    .cur-more { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .cur-row:hover .cur-title, .cur-row:focus-visible .cur-title { text-decoration: underline; }
+
+    /* Publications list */
+    .pub-list { display: grid; }
+    .pub-row { text-decoration: none; display: flex; gap: 20px; align-items: center; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dotted #c5cbd1; padding: 14px 0; cursor: pointer; }
+    .pub-row:last-child { border-bottom: 0; }
+    .pub-thumb { flex: 0 0 150px; height: 96px; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .pub-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    /* Thumbnail that shows its frames one after another (3 frames, 3 s each) */
+    .pub-thumb.frames { position: relative; }
+    .pub-thumb.frames img { position: absolute; inset: 0; margin: auto; padding: 4px; opacity: 0; animation: frame3 9s infinite; }
+    .pub-thumb.frames img:nth-child(2) { animation-delay: 3s; }
+    .pub-thumb.frames img:nth-child(3) { animation-delay: 6s; }
+    @keyframes frame3 { 0% { opacity: 0; } 4%, 33% { opacity: 1; } 37%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pub-thumb.frames img { animation: none; } .pub-thumb.frames img:first-child { opacity: 1; } }
+    .pub-text { display: grid; gap: 3px; }
+    .pub-text .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .pub-title { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+    .pub-row:hover .pub-title, .pub-row:focus-visible .pub-title { text-decoration: underline; }
+    .pub-authors { font-size: 12.5px; color: #777; }
+    .pub-authors strong { color: #1f1f1f; }
+    #pubs .note { margin-top: 6px; }
+
+    /* Journey banner */
+    #journey-frame { display: block; width: 100%; height: 470px; border: 0; border-radius: 12px; background: #14132a; }
+
+
+
+    @media (max-width: 800px) {
+      .venn-wrap { grid-template-columns: 1fr; }
+      .design-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .cur-row { grid-template-columns: 1fr; gap: 12px; }
+      .pub-thumb { flex-basis: 96px; height: 72px; }
+    }
+  </style>
 </head>
 <body>
+
 
 <nav class="nav" aria-label="Site">
   <div class="wrap">
@@ -29,7 +137,6 @@
 
 <div class="layout wrap" id="top">
 
-  <!-- ===== Sidebar: photo and education ===== -->
   <aside class="sidebar">
     <img class="portrait" src="assets/img/profile.png" width="348" height="499" alt="Portrait of Seunghyun Bae">
     <p class="side-links">
@@ -37,7 +144,6 @@
       <a href="https://linkedin.com/in/sh-bae" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:bae.332@osu.edu">Email</a>
     </p>
-
     <h2 class="side-title">Education</h2>
     <table class="side-table">
       <tr><th>2026 - Now</th><td>Ph.D. Student (Management)<span class="school">Ohio State Univ.</span></td></tr>
@@ -49,295 +155,201 @@
 
   <main class="content">
 
-  <!-- ===== Intro ===== -->
-  <section class="intro-section">
-    <h1>Hi, I'm Seunghyun.</h1>
-    <p>
-      I am a Ph.D. student in <strong>Management (Organizational Behavior)</strong> at the
-      <strong>Fisher College of Business, The Ohio State University</strong>. I currently work with Hun Lee on
-      <strong>generative AI for evidence-based managerial decision-making</strong>. Before joining Ohio State, I
-      earned an M.S. in Data Science at Seoul National University, where I was a research assistant at the
-      <a href="https://www.snu-laal.com/" target="_blank" rel="noopener">Learning and Adaptation Algorithms Lab</a>,
-      advised by
-      <a href="https://scholar.google.com/citations?user=7V7yNeoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Taesup Kim</a>,
-      and a B.B.A. at <a href="https://www.yonsei.ac.kr/" target="_blank" rel="noopener">Yonsei University</a>.
-    </p>
-    <p>
-      My approach involves <strong>abstracting complex information</strong> and
-      <strong>crafting interactions</strong> that help people understand and act on it. I am also interested in
-      methods for capturing, quantifying, and representing human cognition, behavior, and affect, as well as for
-      evaluating AI behavior and capabilities.
-    </p>
-    <ul class="interest-tags" id="interests">
-      <li>Tool Design</li>
-      <li>Human–Computer Interaction</li>
-      <li>Measuring Human &amp; AI Behavior</li>
-    </ul>
-    <p>
-      Along the way I worked as a product manager at a startup and designed, built, and launched several mobile
-      apps, which is where my interest in how people interact with technology began.
-    </p>
-  </section>
-
-  <!-- ===== News (hidden: remove the two "hidden" attributes to show it again) ===== -->
-  <section id="news" hidden>
-    <div class="wrap">
-      <h2>News</h2>
-      <ul class="news">
-        <li><time>Oct 2026</time><span>Presented “Generative AI for Evidence-Based Managerial Decision-Making” and served as a session chair at the 2nd Annual Fisher AI in Business Conference, Columbus, OH.</span></li>
-        <li><time>Aug 2026</time><span>Started my Ph.D. in Management (Organizational Behavior) at the Fisher College of Business, The Ohio State University.</span></li>
-        <li><time>Aug 2026</time><span>Presented in a symposium at the Academy of Management Annual Meeting, Philadelphia, PA.</span></li>
-        <li><time>Jul 2026</time><span>“Evaluating Structure-Aware Retrieval and Safety in Statute-Centric Legal QA” was published at ACL 2026.</span></li>
-        <li><time>2026</time><span>“Supporting or Hindering?” on LLM assistance and critical thinking in academic reading was published in CHI EA 2026.</span></li>
-        <li><time>2026</time><span>Received a Decision Sciences Collaborative (DSC) Grant from The Ohio State University.</span></li>
-        <li><time>Feb 2026</time><span>Completed my M.S. in Data Science at Seoul National University.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== Publications ===== -->
-  <section id="publications">
-    <div class="wrap">
-      <h2>Publications</h2>
-
-      <article class="entry pub">
-        <div class="entry-figure">
-          <a href="assets/img/pub-chi-results.png" target="_blank" rel="noopener"><img class="main-fig" src="assets/img/pub-chi-results.png" loading="lazy" alt="Review quality with and without LLM assistance: experienced researchers improve, novice researchers decline on average"></a>
-          <div class="subfigs">
-            <a href="assets/img/pub-chi-design.png" target="_blank" rel="noopener"><img src="assets/img/pub-chi-design.png" loading="lazy" alt="Study design: two counterbalanced sessions of reading, question answering and review, one with an LLM"></a>
-            <a href="assets/img/pub-chi-dimensions.png" target="_blank" rel="noopener"><img src="assets/img/pub-chi-dimensions.png" loading="lazy" alt="Change in each critical thinking rubric dimension for experienced and novice researchers"></a>
-          </div>
-        </div>
-        <div class="entry-body">
-          <p class="venue-line">CHI EA 2026</p>
-          <h3>Supporting or Hindering? Understanding the Divergent Effects of LLM Assistance on Critical Thinking in Academic Reading</h3>
-          <p class="authors"><span class="me">Bae, S.</span>, Song, H., Jeon, H., Kim, T., &amp; Suh, B.</p>
-          <dl class="wwr">
-            <dt>Why</dt><dd>LLM-assisted reading is common among student researchers, but its effect on critical thinking is unclear.</dd>
-            <dt>What</dt><dd>A counterbalanced study in which 13 HCI researchers (5 experienced, 8 novice) read and reviewed papers with and without an LLM.</dd>
-            <dt>Result</dt><dd>LLM assistance <strong>improved critical thinking for experienced researchers</strong> (+0.20) but <strong>lowered it for novices</strong> on average (−0.13).</dd>
-          </dl>
-          <p class="pub-links">
-            <a href="https://doi.org/10.1145/3772363.3798788" target="_blank" rel="noopener">Paper</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="entry pub">
-        <div class="entry-figure">
-          <a href="assets/img/pub-legalqa.png" target="_blank" rel="noopener"><img class="main-fig" src="assets/img/pub-legalqa.png" loading="lazy" alt="Examples of hierarchical, cross-referenced statutes from the Korea National Law Information Center"></a>
-        </div>
-        <div class="entry-body">
-          <p class="venue-line">ACL 2026</p>
-          <h3>Evaluating Structure-Aware Retrieval and Safety in Statute-Centric Legal QA</h3>
-          <p class="authors">Chae, K.*, Yeom, J.*, Park, J., <span class="me">Bae, S.</span>, Jang, I., Jin, H., Jang, J., &amp; Kim, T.</p>
-          <dl class="wwr">
-            <dt>Why</dt><dd>Legal QA benchmarks focus on case law and overlook statute-centric reasoning, where evidence is spread across hierarchical, cross-referenced documents.</dd>
-            <dt>What</dt><dd><strong>SearchFireSafety</strong>, a benchmark on fire-safety regulations that tests citation-aware retrieval and safe behavior when context is missing.</dd>
-            <dt>Result</dt><dd>Graph-guided retrieval improves performance, while domain-adapted models <strong>hallucinate more when key statutory evidence is missing</strong>.</dd>
-          </dl>
-          <p class="pub-links">
-            <a href="https://aclanthology.org/2026.acl-long.2112/" target="_blank" rel="noopener">Paper</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="entry pub">
-        <div class="entry-figure">
-          <a href="assets/img/pub-aid-1.png" target="_blank" rel="noopener"><img class="main-fig" src="assets/img/pub-aid-1.png" loading="lazy" alt="Adaptive Injection Decoding: the word “Well” is injected when the end-of-sequence token appears among the top-k candidates"></a>
-          <div class="subfigs">
-            <a href="assets/img/pub-aid-2.png" target="_blank" rel="noopener"><img src="assets/img/pub-aid-2.png" loading="lazy" alt="Results figure for Adaptive Injection Decoding"></a>
-          </div>
-        </div>
-        <div class="entry-body">
-          <p class="venue-line">Findings of ACL 2025 · Acceptance rate 16.7%</p>
-          <h3>“Well, Keep Thinking”: Enhancing LLM Reasoning with Adaptive Injection Decoding</h3>
-          <p class="authors">Jin, H.*, Yeom, J. W.*, <span class="me">Bae, S.</span>*, &amp; Kim, T.</p>
-          <dl class="wwr">
-            <dt>Why</dt><dd>LLMs often <strong>stop reasoning too early</strong>, which leads to unstable and inaccurate answers.</dd>
-            <dt>What</dt><dd>Adaptive Injection Decoding (AID), a training-free method that injects a short cue (e.g., “Well”) when &lt;eos&gt; appears among the top-k candidates.</dd>
-            <dt>Result</dt><dd>Higher <strong>reasoning accuracy</strong> across benchmarks (e.g., GSM8K with LLaMA-8B: 15.6% → 50.6%), with lower output variance and token usage.</dd>
-          </dl>
-          <p class="pub-links">
-            <a href="https://aclanthology.org/2025.findings-acl.520/" target="_blank" rel="noopener">Paper</a>
-            <a href="https://underline.io/events/485/posters/20542/poster/121889-well-keep-thinking-enhancing-llm-reasoning-with-adaptive-injection-decoding?tab=Poster" target="_blank" rel="noopener">Poster</a>
-          </p>
-        </div>
-      </article>
-
-      <p class="note">* Equal contribution.</p>
-    </div>
-  </section>
-
-  <!-- ===== Working projects ===== -->
-  <section id="working">
-    <div class="wrap">
-      <h2>Working Projects</h2>
-
-      <article class="entry">
-        <div class="entry-figure">
-          <div class="slideshow">
-            <img src="assets/img/work-poster-game.png" loading="lazy" alt="Pixel-art virtual hall where visitors walk between rooms and talk to faculty characters">
-            <img src="assets/img/work-poster-poster.png" loading="lazy" alt="Interactive poster of a faculty paper with a podcast player and an AI chat panel">
-          </div>
-        </div>
-        <div class="entry-body">
-          <h3>Fisher Poster Studio</h3>
-          <p class="meta">
-            <span class="venue">Ongoing</span>
-            <span class="dot">●</span>
-            <a href="https://fisher-poster-voice.sh-bae.workers.dev/p/t3gbyuv5bn" target="_blank" rel="noopener">DEMO</a>
-          </p>
-          <p>
-            A project that uses multimodal AI to let people meet the research of Fisher faculty in a game-like
-            virtual space. In the studio, a faculty member turns a published paper into an
-            <strong>interactive poster</strong>: visitors click a panel to zoom in and hear the author explain it in
-            an AI version of the author's own voice, and can ask an AI version of the author questions about the
-            paper.
-          </p>
-          <ul class="tags"><li>Multimodal AI</li><li>HCI</li><li>Science Communication</li></ul>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-body">
-          <h3>Translating Evidence into Action: Using Multimodal AI and Structured Prompting to Support Evidence-Based Management</h3>
-          <p class="authors">Lee, H. W., &amp; <span class="me">Bae, S.</span></p>
-          <p class="meta"><span class="venue">Working paper, 2026</span></p>
-          <p>
-            Presented at the Academy of Management Annual Meeting (Symposium, Aug. 2026) and the Fisher AI in
-            Business Conference (Oct. 2026).
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== ML / AI projects ===== -->
-  <section id="projects">
-    <div class="wrap">
-      <h2>ML/AI Projects</h2>
-
-      <article class="entry">
-        <div class="entry-figure"><img src="assets/img/proj-voice.png" loading="lazy" alt="Voice-based shopping assistant on an e-commerce product page"></div>
-        <div class="entry-body">
-          <h3>Voice-Based Agentic System for Visually Impaired Online Shoppers</h3>
-          <p>
-            Developed a multimodal RAG system that integrates e-commerce product images, descriptions, metadata, and alt
-            text to provide spoken product specifications for visually impaired shoppers.
-          </p>
-          <ul class="tags"><li>Multimodal RAG</li><li>HCI</li><li>Accessibility</li></ul>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-figure"><img src="assets/img/proj-jd.webp" loading="lazy" alt="DIO logo"></div>
-        <div class="entry-body">
-          <h3>Automated Job Description Generator from Client Meetings</h3>
-          <p>
-            Built an AI tool at SpaceY Inc. that transforms unstructured client meeting information into structured
-            job descriptions to support recruiting decisions.
-          </p>
-          <ul class="tags"><li>Multimodal</li><li>HCI</li><li>Workflow Automation</li></ul>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-figure"><img src="assets/img/proj-birds.png" loading="lazy" alt="Sample images from the CUB-200-2011 bird dataset"></div>
-        <div class="entry-body">
-          <h3>Bird Species Classification without Pre-trained Weights</h3>
-          <p>
-            Built a training pipeline with a Wide ResNet initialized from scratch, applying two-stage fine-tuning
-            (CIFAR-100 → CUB-200 via FixRes) and data augmentation (AugMix, Mixup). Achieved 66.14% accuracy on
-            CUB-200, ranking Top 2 in class. Also explored <em>Dynamic MLP extensions</em> to integrate
-            spatial–temporal priors for fine-grained recognition.
-          </p>
-          <ul class="tags"><li>Representation Learning</li><li>Visual Recognition</li><li>Transfer Learning</li></ul>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-figure"><img src="assets/img/proj-kd.png" loading="lazy" alt="Sample images from the CIFAR-100 dataset"></div>
-        <div class="entry-body">
-          <h3>Knowledge Distillation for CIFAR-100 dataset</h3>
-          <!-- TODO: the original text reports the result "on CUB-200" for this CIFAR-100 project. Confirm the dataset name. -->
-          <p>
-            Enhanced MobileNet-V2 performance using ResNet-50 as a teacher, implementing Decoupled Knowledge
-            Distillation (DKD) and integrating Logit Standardization and ND Loss for improved feature alignment and
-            logit matching. Achieved 56.36% on CUB-200.
-          </p>
-          <ul class="tags"><li>Knowledge Transfer</li><li>Representation Learning</li></ul>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== Apps & web ===== -->
-  <section id="apps">
-    <div class="wrap">
-      <h2>Software Design &amp; Development</h2>
-      <div class="made-with" aria-label="Tools I used to design and build these projects">
-        <span class="badge"><i style="background:#a259ff"></i>Figma</span>
-        <span class="badge"><i style="background:#02569b"></i>Flutter</span>
-        <span class="badge"><i style="background:#4b39ef"></i>FlutterFlow</span>
-        <span class="badge"><i style="background:#146ef5"></i>Webflow</span>
-      </div>
-      <p class="intro">
-        These are projects I handled independently: I designed, developed, launched, and ran them as live services.
+    <!-- ===== 1. What I want to do ===== -->
+    <section class="hero">
+      <h1>Hi, I'm Seunghyun.</h1>
+      <p class="bio">
+        I am a first-year Ph.D. student in Organizational Behavior at the Fisher College of Business, The Ohio State
+        University, working with <a href="https://fisher.osu.edu/people/lee.7313" target="_blank" rel="noopener">Prof. Hun Lee</a>
+        on evidence-based management. My current research explores how generative AI can help practitioners use
+        research evidence in their decision-making. Previously, I worked with
+        <a href="https://snu-laal.com/" target="_blank" rel="noopener">Prof. Taesup Kim</a> and
+        <a href="https://hyunwoopark.com/" target="_blank" rel="noopener">Prof. Hyunwoo Park</a> at Seoul National
+        University on LLMs and human–AI interaction.
       </p>
+      <p class="bio">
+        I love designing tools and methods for capturing, quantifying, and representing human cognition, behavior,
+        and affect.
+      </p>
+    </section>
 
-      <div class="cards">
-        <article class="card">
-          <img src="assets/img/app-labweb.png" loading="lazy" alt="Screenshot of the Learning and Adaptation Algorithms Lab website">
-          <h3>Lab Web</h3>
-          <p>The official website of my former research group (Learning and Adaptation Algorithms Lab, SNU), which I designed and developed.</p>
-        </article>
-
-        <article class="card">
-          <img src="assets/img/app-gifticano.png" loading="lazy" alt="Gifticano app screens">
-          <h3>Gifticano</h3>
-          <p>A mobile app that splits a large gift card, which normally must be used in one purchase, into several Starbucks Americano coupons. I planned, designed, developed, and launched it. It ranked in the <strong>Top 100 of the Food &amp; Beverage category</strong> on the Korean App Store.</p>
-        </article>
-
-        <article class="card">
-          <img src="assets/img/app-finale.png" loading="lazy" alt="Finale app screens">
-          <h3>Finale</h3>
-          <p class="kind">Freelance Development</p>
-          <p>A class registration and student management system with a community forum, built for a sports team. I designed, developed, and maintained the web app, the mobile app, and the database. It served <strong>1,000+ active students</strong> for over two years.</p>
-        </article>
-
-        <article class="card">
-          <img src="assets/img/app-plantgame.png" loading="lazy" alt="Pixel-art screens from Plant Game">
-          <h3>Plant Game</h3>
-          <p>An idle lo-fi game where players grow virtual plants and can then buy real plants that resemble them. I made the pixel art and the game prototype; a teammate composed the music. <strong>Winner of the FlutterFlow Game Hackathon 2022.</strong></p>
-          <p><a href="https://www.youtube.com/watch?v=fMGjzn5kbeA" target="_blank" rel="noopener">Watch the demo</a></p>
-        </article>
-
-        <article class="card">
-          <img src="assets/img/app-msevent.jpg" loading="lazy" alt="MBTI test app at the Microsoft Windows 11 Experience Event">
-          <h3>Microsoft Windows 11 Experience Event</h3>
-          <p class="kind">Freelance Development</p>
-          <p>An MBTI test app for the Microsoft Windows 11 Experience Event, built to stay stable under heavy on-site visitor traffic.</p>
-        </article>
-
-        <article class="card">
-          <!-- TODO: add a screenshot for Ellie. -->
-          <h3>Ellie</h3>
-          <p>A phone call app for emotional support.</p>
-        </article>
+    <!-- ===== 2. What I have built up ===== -->
+    <section id="weapons">
+      <h2>What I bring</h2>
+      <p class="kicker">Three areas I have built up, and where my work sits between them. Click a project to open its page.</p>
+      <div class="venn-wrap">
+        <div class="venn"><svg id="venn" viewBox="0 0 600 540" role="img" aria-label="Venn diagram of Computing, Behavioral Sciences, and Design and Development with projects placed in the overlaps"></svg></div>
+        <div>
+          <ul class="weapons" id="weapons-list"></ul>
+          <p class="venn-note">Dashed items are experience, not projects.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ===== 3. How I think about design ===== -->
+    <section id="design">
+      <h2>How I think about tool design</h2>
+      <p class="kicker">Design, to me, is shaping the elements that lead a person to think, feel, or act in an intended way.</p>
+      <div class="design-grid">
+        <div class="design-card">
+          <span class="num">01</span>
+          <h3>Design is problem solving</h3>
+          <p>There is a goal, information to abstract, and constraints. I try many solutions until one fits. Design has more of a right answer than people expect.</p>
+        </div>
+        <div class="design-card">
+          <span class="num">02</span>
+          <h3>The purpose decides the tool</h3>
+          <p>A good tool removes effort that does not matter. Sometimes that means helping a person think more deeply, and sometimes it means doing the task for them.</p>
+        </div>
+        <div class="design-card">
+          <span class="num">03</span>
+          <h3>Build, then measure</h3>
+          <p>I check whether a tool produced the experience I intended, by capturing and quantifying what people think, feel, and do, and how the AI behaves.</p>
+        </div>
+      </div>
+      <div class="loop" aria-label="My research loop">
+        <span>Design &amp; build</span><i>→</i><span>Measure &amp; evaluate</span><i>→</i><span>Find general principles</span><i>↺</i>
+      </div>
+    </section>
+
+    <!-- ===== 4. Publications ===== -->
+    <section id="pubs">
+      <h2>Publications</h2>
+      <p class="kicker">Click a paper to open its page.</p>
+      <div class="pub-list" id="pub-list"></div>
+      <p class="note">* Equal contribution.</p>
+    </section>
+
+    <!-- ===== 5. Current research ===== -->
+    <section id="current">
+      <h2>Current Research: Evidence-Based Management</h2>
+      <p class="cur-intro">Management research rarely reaches people in the workplace. I build generative AI tools that help them use academic evidence in their decisions, and I test these tools in experiments.</p>
+      <div class="cur-list" id="current-list"></div>
+    </section>
+
+    <!-- ===== 6. Projects (image first, tabs) ===== -->
+    <section id="work">
+      <h2>Projects</h2>
+      <p class="kicker">Click a project to open its page.</p>
+      <div class="filters" id="tabs" role="tablist"></div>
+      <div class="work-grid" id="work-grid"></div>
+    </section>
+
+    <!-- ===== 7. Journey (embedded pixel game) ===== -->
+    <section id="journey">
+      <h2>How did I get here?</h2>
+      <p class="kicker">Apps I built to start a company, a startup job, AI research, and social science. Walk through it, or press AUTO and watch.</p>
+      <iframe id="journey-frame" src="journey.html?embed" title="Pixel game: Seunghyun's journey" loading="lazy" scrolling="no"></iframe>
+    </section>
 
   </main>
 </div>
 
+
 <footer>
   <div class="wrap">
     <span>© 2026 Seunghyun Bae</span>
-    <span>Last updated: December 2026</span>
   </div>
 </footer>
 
+<script src="assets/work-data.js"></script>
+<script>
+/* Experience that is not a project (dashed pills in the diagram). */
+const EXPERIENCE = [
+  { short: 'Ph.D. training in OB', dom: 'B', pos: [486, 150] },
+  { short: 'Psychology lab intern', dom: 'B', pos: [492, 196] },
+  { short: 'Product manager: user behavior', dom: 'BD', pos: [420, 300] },
+];
+
+/* ---------- Venn diagram ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const el = (n, a = {}, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+const svg = document.getElementById('venn');
+const CIRCLES = { C: [215, 195], B: [385, 195], D: [300, 345] };
+for (const k in CIRCLES) svg.append(el('circle', { cx: CIRCLES[k][0], cy: CIRCLES[k][1], r: 162, fill: DOMAINS[k].color, 'fill-opacity': .55, stroke: DOMAINS[k].line, 'stroke-width': 1.2, 'data-dom': k }));
+const LABELS = { C: [40, 28, 'start'], B: [560, 28, 'end'], D: [300, 530, 'middle'] };
+for (const k in LABELS) {
+  const [x, y, anchor] = LABELS[k];
+  svg.append(el('text', { x, y, 'text-anchor': anchor, class: 'dom-label', fill: DOMAINS[k].line }, DOMAINS[k].name));
+}
+const pills = [];
+function pill(item, clickable) {
+  const g = el('g', { class: 'pill ' + (clickable ? 'link' : 'plain'), 'data-dom': item.dom });
+  const text = el('text', { x: item.pos[0], y: item.pos[1], 'text-anchor': 'middle', 'dominant-baseline': 'central' }, item.short);
+  g.append(text); svg.append(g);
+  const w = text.getComputedTextLength() + 16;
+  g.prepend(el('rect', { x: item.pos[0] - w / 2, y: item.pos[1] - 10, width: w, height: 20, rx: 10 }));
+  if (clickable) {
+    g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+    g.addEventListener('click', () => location.href = workUrl(item.id));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.href = workUrl(item.id); } });
+  }
+  pills.push(g);
+}
+function drawPills() { pills.splice(0).forEach(p => p.remove()); WORK.forEach(w => pill(w, true)); EXPERIENCE.forEach(x => pill(x, false)); }
+drawPills();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawPills);  // re-measure once the web font is in
+
+const list = document.getElementById('weapons-list');
+function highlight(k) {
+  pills.forEach(p => p.classList.toggle('dim', !!k && !p.dataset.dom.includes(k)));
+  svg.querySelectorAll('circle').forEach(c => c.style.opacity = !k || c.dataset.dom === k ? 1 : .25);
+}
+for (const k in DOMAINS) {
+  const li = document.createElement('li');
+  li.style.borderColor = DOMAINS[k].line;
+  li.innerHTML = `<strong>${DOMAINS[k].name}</strong><span>${DOMAINS[k].sub}</span>`;
+  li.addEventListener('mouseenter', () => highlight(k)); li.addEventListener('mouseleave', () => highlight(null));
+  list.append(li);
+}
+
+/* ---------- Work grid ---------- */
+const pubList = document.getElementById('pub-list');
+['chi', 'legal', 'aid'].map(id => WORK.find(w => w.id === id)).forEach(w => {
+  const b = document.createElement('a');
+  b.className = 'pub-row'; b.href = workUrl(w.id);
+  const me = w.authors.replace('Bae, S.', '<strong>Bae, S.</strong>').replace(/ \(\* equal contribution\)/, '').replace(/ · .*/, '');
+  b.innerHTML = `<span class="pub-thumb${w.frames ? ' frames' : ''}">${(w.frames || [w.thumb]).map(f => `<img src="${img(f)}" loading="lazy" alt="">`).join('')}</span>
+    <span class="pub-text"><span class="tag">${w.kind}</span><span class="pub-title">${w.title}</span><span class="pub-authors">${me}</span></span>`;
+  pubList.append(b);
+});
+
+function card(w) {
+  const b = document.createElement('a');
+  b.className = 'work'; b.href = workUrl(w.id); b.dataset.group = w.group;
+  b.innerHTML = `<span class="thumb${w.cover ? ' cover' : ''}">${w.thumb ? `<img src="${img(w.thumb)}" loading="lazy" alt="">` : `<span class="no-img">${w.short}</span>`}</span>
+    <span class="tag">${w.kind}</span><span class="name">${w.title.length > 70 ? w.short : w.title}</span>`;
+  return b;
+}
+const curList = document.getElementById('current-list');
+WORK.filter(w => w.group === 'cur').forEach(w => {
+  const a = document.createElement('a');
+  a.className = 'cur-row'; a.href = workUrl(w.id);
+  a.innerHTML = `${w.frames
+      ? `<span class="cur-thumb steps">${w.frames.map(([f, cap]) => `<span class="step"><img src="${img(f)}" loading="lazy" alt=""><em>${cap}</em></span>`).join('')}</span>`
+      : `<span class="cur-thumb${w.cover ? ' cover' : ''}"><img src="${img(w.thumb)}" loading="lazy" alt=""></span>`}
+    <span class="cur-text"><span class="tag">${w.kind}</span><span class="cur-title">${w.title}</span><span class="cur-sum">${w.summary || ''}</span><span class="cur-more">Read more →</span></span>`;
+  curList.append(a);
+});
+
+const TABS = [['all', 'All'], ['ai', 'ML/AI Projects'], ['ux', 'UI/UX & Development']];
+const tabsEl = document.getElementById('tabs'), workGrid = document.getElementById('work-grid');
+WORK.filter(w => w.group === 'ai' || w.group === 'ux').forEach(w => workGrid.append(card(w)));
+TABS.forEach(([key, name], i) => {
+  const t = document.createElement('button');
+  t.textContent = name; t.setAttribute('role', 'tab'); t.setAttribute('aria-pressed', i === 0);
+  t.addEventListener('click', () => {
+    tabsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === t));
+    workGrid.querySelectorAll('.work').forEach(c => c.hidden = key !== 'all' && c.dataset.group !== key);
+  });
+  tabsEl.append(t);
+});
+
+/* ---------- Journey embed: fit the frame to the game ---------- */
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || typeof e.data.journeyHeight !== 'number') return;
+  document.getElementById('journey-frame').style.height = Math.ceil(e.data.journeyHeight) + 'px';
+});
+</script>
 </body>
 </html>
